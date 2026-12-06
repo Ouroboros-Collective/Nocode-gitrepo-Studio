@@ -1002,7 +1002,19 @@ Nachprüfung: Mit der im Haupteditor vorhandenen Schmiedequelle bestehen in der 
 
 ResourceLandPresentation umgeht auf der öffentlichen Basis und im älteren Haupteditor die vereinbarte PlayerDevice-Eingabeschnittstelle. Der neue Verhaltenstest WildwoodRoutePollReadsTheScriptedDevice fiel im Haupteditor vor der Reparatur, weil die simulierte J-Taste nicht gelesen wurde. Ein Alias pro Quellstand korrigiert den Pfad, ohne den älteren Editor durch die neuere Datei zu ersetzen. Nach Offline-Kompilierung und Reload bestanden PlayerDeviceTests im Haupteditor und in der getrennten öffentlichen Testkopie jeweils 3/3. Der Wildwald-Rundweg im Haupteditor bestand ebenfalls; dieser Teststand unterscheidet sich vom öffentlichen. Der Core-Lauf 27.006 wird wiederverwendet, da seine Quellen unverändert sind; Preflight 73, davon einer übersprungen. Neuro Director: testing enthielt sich; user_interface verwies allgemein auf Qualitätsepic 48. Kein vollständiger Spiel- oder Gerätetest für die Eingabekorrektur. Nach der Reparatur meldete die Konsole zunächst 0 Fehler und 22 Warnungen. Eine spätere Assetklassifikation im älteren Haupteditor scheiterte mit Unity VirtualArtifacts-Ladefehlern: Die Konsole meldete danach 45 Fehler, die Ursache ist ungeklärt. Ein gezielter Neuimport eines betroffenen Meshs und Prefabs stellte dessen Ladbarkeit nicht wieder her. Vorheriger und korrigierter Eingabestand liegen unter /srv/ashen-source/playerdevice-20261206; Totenhain-Sicherung unter /srv/ashen-source/backup-editor-totenhain-restored-20261206, 47 Dateien per Hash abgeglichen. Die Sicherungen sind auf demselben VPS und bilden nicht den gesamten Editor ab. DOCX-Fortschreibung wartet auf Owner-Freigabe.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:8565e4a0b6f80fd5e5882d3c087037d1954a93296e2715705f004b276377c63c -->
+
+## Hof-Kunstprüfung und MightyMap · 6. Dezember 2026
+
+Im Palisade-Haupteditor (Unity 6000.6.8f1, Git-Basis a029b0b2fe9a5f11ca2d2bd4a3f6b644f5b52fc6 mit lokalen Änderungen) bestanden erneut beide AschenwachtCourtArtTests: 2/2, kein Skip. Das Budget von 1.400.000 Dreiecken blieb unverändert. Testdatei und OssuaryAuthoring.cs sind bytegleich mit dem öffentlichen Stand; das private Hof-Prefab hat denselben Hash wie beim vorherigen grünen Lauf. Der Befund der archivierten Testkopie bleibt separat; der vollständige PR-Checkout wurde nicht nativ getestet.
+
+Ein verbleibender Unity-Konsolenfehler betrifft MightyMapCam.prefab unter Assets/MightyDevOps/Resources. Die vorhandene Datei ist unter ihrer ursprünglichen GUID nicht ladbar. Ein forcierter Neuimport und eine erneute Registrierung mit unveränderter GUID behoben dies nicht. Eine temporäre identische Kopie mit neuer GUID war ladbar. Auch ein vorübergehend angehängter Zeilenumbruch half nicht; beide Originaldateien sind bytegleich zurückgesetzt, die Probe entfernt. Die Ursache ist offen; der Editor wurde nicht neu gestartet. Die Unity-Konsole meldete nach den Prüfungen 2 Fehler und 4 Warnungen.
+
 ## Schmuckbeute mit reproduzierbaren Affixen
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 Director-Routing: Asset Pipeline, Economy & Loot und Save & Persistence. Der aktualisierte Unity-Cloud-Katalog enthielt 13 Schmuck-Prefabs. Der vorhandene Director stellte 12 URP-Varianten des Accessoire-Pakets bereit. Der native WorldForge-Import prüfte Quellen, GUIDs und Pfade; Unity konnte alle zwölf Modelle mit Meshes und URP-Materialien laden. Das Seilamulett aus Oni Valley blieb am Director-Gate `UNSUPPORTED_CLOUD_SOURCE_FORMAT:.shadergraph` hängen; es ist nicht im v1-Pool. Private Paketinhalte bleiben auf dem Editor-Host.
 
