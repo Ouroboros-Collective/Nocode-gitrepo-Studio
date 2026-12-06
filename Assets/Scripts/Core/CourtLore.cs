@@ -1,4 +1,6 @@
 using System;
+using System.Linq;
+using AshenCrypt.MemoryForge;
 
 namespace AreArpg.Core
 {
@@ -82,6 +84,11 @@ namespace AreArpg.Core
 
     public sealed partial class CharacterProgression
     {
+        /// <summary>A witnessed first meeting, owned by the existing NPC memory archive.</summary>
+        public bool SerachFirstMeeting => Social.Forge?.Archive.Get("resident.serach")?.Known.Any(k =>
+            k.Origin == KnowledgeOrigin.Self && k.Event.Kind == MemoryKind.Greeting &&
+            k.Event.Actor == "player" && k.Event.Target == "resident.serach" &&
+            k.Event.Context == "serach.first_meeting") == true;
         /// <summary>The traces of Aschenwacht the wanderer has read (bit = trace id); kept while he is there.</summary>
         public int CourtTraces { get; private set; }
 
@@ -95,6 +102,18 @@ namespace AreArpg.Core
 
     public sealed partial class ArenaSimulation
     {
+        /// <summary>Record only a deliberate response in reach. Repeated conversations reuse the same memory.</summary>
+        public bool RecordSerachMeeting()
+        {
+            if (!CanSpeakToSerach || Progression.SerachFirstMeeting) return false;
+            Progression.Social.EnableForge();
+            var forge = Progression.Social.Forge;
+            forge.Ensure("resident.serach", "traveler");
+            var meeting = forge.Archive.Append(MemoryKind.Greeting, "player", "resident.serach",
+                forge.ProcessedTicks, 5000, true, "serach.first_meeting", new RelationshipChange());
+            forge.Archive.Perceive("resident.serach", meeting.Id, KnowledgeOrigin.Self, forge.ProcessedTicks, null);
+            return true;
+        }
         public bool CanSpeakToSerach => InCourt && !GameOver && Near(CourtLore.SerachXmm, CourtLore.SerachZmm, NpcInteractionRadiusMm);
 
         /// <summary>The first meeting is optional. Reading a reply changes no quest, save or passage state.</summary>
@@ -109,11 +128,28 @@ namespace AreArpg.Core
                     case SerachAnswer.Ask: reply = SerachLine.Flame; return true;
                     case SerachAnswer.Silence: reply = SerachLine.Silence; return true;
                     case SerachAnswer.Distrust: reply = SerachLine.Distrust; return true;
+                    case SerachAnswer.AskCrypt: reply = SerachLine.Crypt; return true;
                 }
             }
             if (line == SerachLine.Flame && answer == SerachAnswer.Deny)
             {
                 reply = SerachLine.NotYet;
+                return true;
+            }
+            if (answer == SerachAnswer.Continue)
+            {
+                switch (line)
+                {
+                    case SerachLine.Silence: reply = SerachLine.SilenceOthers; return true;
+                    case SerachLine.SilenceOthers: reply = SerachLine.SilenceEmpty; return true;
+                    case SerachLine.Distrust: reply = SerachLine.DistrustYesterday; return true;
+                    case SerachLine.DistrustYesterday: reply = SerachLine.DistrustTomorrow; return true;
+                    case SerachLine.Crypt: reply = SerachLine.CryptName; return true;
+                }
+            }
+            if (line == SerachLine.DistrustTomorrow && answer == SerachAnswer.AskDeath)
+            {
+                reply = SerachLine.Death;
                 return true;
             }
             return false;
@@ -144,6 +180,7 @@ namespace AreArpg.Core
         }
     }
 
-    public enum SerachLine { Greeting, Flame, NotYet, Silence, Distrust }
-    public enum SerachAnswer { Ask, Deny, Silence, Distrust }
+    public enum SerachLine { Greeting, Flame, NotYet, Silence, Distrust, SilenceOthers, SilenceEmpty,
+        DistrustYesterday, DistrustTomorrow, Death, Crypt, CryptName }
+    public enum SerachAnswer { Ask, Deny, Silence, Distrust, Continue, AskDeath, AskCrypt }
 }

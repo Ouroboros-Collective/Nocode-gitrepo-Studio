@@ -312,8 +312,15 @@ namespace AreArpg.UnityClient
                 {
                     case SerachLine.Flame: return "Die, die du mitgebracht hast.";
                     case SerachLine.NotYet: return "Noch nicht.";
-                    case SerachLine.Silence: return "…";
-                    case SerachLine.Distrust: return "Dann geh weiter.";
+                    case SerachLine.Silence: return "Du riechst nach kaltem Stein und ungelebtem Morgen. Das ist selten.";
+                    case SerachLine.SilenceOthers: return "Die meisten, die hierherkommen, bringen Blut, Gold oder einen Namen mit.";
+                    case SerachLine.SilenceEmpty: return "Du bringst Leere.";
+                    case SerachLine.Distrust: return "Heute? Serach.";
+                    case SerachLine.DistrustYesterday: return "Gestern war ich ein Sohn, ein Glockengießer, ein Mann mit warmen Händen.";
+                    case SerachLine.DistrustTomorrow: return "Morgen bin ich vielleicht nur noch der Docht in dieser Laterne.";
+                    case SerachLine.Death: return "Das ist eine Frage für jene, die noch an klare Grenzen glauben.";
+                    case SerachLine.Crypt: return "Ein Grab, das sich an seinen Besitzer nicht mehr erinnert.";
+                    case SerachLine.CryptName: return "Und etwas, das gerade versucht, sich selbst wieder einen Namen zu geben.";
                     default: return CourtLore.SerachGreeting;
                 }
             }
@@ -349,10 +356,17 @@ namespace AreArpg.UnityClient
                 {
                     AddSerachAnswer(target, "Welche Flamme?", SerachAnswer.Ask);
                     AddSerachAnswer(target, "Schweigen", SerachAnswer.Silence);
-                    AddSerachAnswer(target, "Ich traue dir nicht.", SerachAnswer.Distrust);
+                    AddSerachAnswer(target, "Wer bist du?", SerachAnswer.Distrust);
+                    AddSerachAnswer(target, "Was ist dort drinnen?", SerachAnswer.AskCrypt);
                 }
                 else if (target.SerachLine == SerachLine.Flame)
                     AddSerachAnswer(target, "Ich trage kein Feuer.", SerachAnswer.Deny);
+                else if (target.SerachLine == SerachLine.DistrustTomorrow)
+                    AddSerachAnswer(target, "Bist du tot?", SerachAnswer.AskDeath);
+                else if (target.SerachLine == SerachLine.Silence || target.SerachLine == SerachLine.SilenceOthers ||
+                    target.SerachLine == SerachLine.Distrust || target.SerachLine == SerachLine.DistrustYesterday ||
+                    target.SerachLine == SerachLine.Crypt)
+                    AddSerachAnswer(target, "Weiter", SerachAnswer.Continue);
             }
             if (target.Actions != null)
                 foreach (var action in target.Actions)
@@ -394,7 +408,11 @@ namespace AreArpg.UnityClient
         {
             _worldAnswers.Add((label, () =>
             {
-                if (_game.TryAnswerSerach(target.SerachLine, answer, out var reply)) target.SerachLine = reply;
+                if (_game.TryAnswerSerach(target.SerachLine, answer, out var reply))
+                {
+                    if (_game.RecordSerachMeeting()) SaveCharacter();
+                    target.SerachLine = reply;
+                }
                 else _worldConversation = null;
             }));
         }
@@ -410,10 +428,19 @@ namespace AreArpg.UnityClient
 
         private void SelectWorldAnswer(int index)
         {
+            if (_pendingWorldInteraction != null) return;
             if (_worldConversation.Kind == WorldTargetKind.Serach && _worldAnswers[index].Execute != null)
             {
-                // Only this transient conversation page changes; no gameplay input needs to enter the tick queue.
-                _worldAnswers[index].Execute();
+                // Only the first response records an event. Later pages are presentation-only and
+                // must not advance the paused world while the player reads.
+                if (_game.Progression.SerachFirstMeeting)
+                {
+                    _worldAnswers[index].Execute();
+                    _worldAnswers.Clear();
+                    return;
+                }
+                // The first response is consumed on the same fixed tick as other world interactions.
+                _pendingWorldInteraction = _worldAnswers[index].Execute;
                 _worldAnswers.Clear();
                 return;
             }
@@ -425,6 +452,7 @@ namespace AreArpg.UnityClient
         private bool PollWorldConversation(ArenaHudLayout layout)
         {
             if (_worldConversation == null) return false;
+            if (_worldConversation.Kind == WorldTargetKind.Serach && _pendingWorldInteraction != null) return true;
             if (Input.GetKeyDown(KeyCode.Escape) ||
                 _worldConversation.Kind == WorldTargetKind.Npc && !_game.CanTalkToWorldNpc(_worldConversation.Id) ||
                 _worldConversation.Kind == WorldTargetKind.Orsel && !_game.OrselInReach ||

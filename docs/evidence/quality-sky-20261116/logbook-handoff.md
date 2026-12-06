@@ -1024,7 +1024,21 @@ Serach nutzt den vorhandenen Ring „Sprechen“ und dessen Gesprächskamera und
 
 CoreVerification mit .NET 8.0.428: 27.422 Assertions; Preflight: 72 bestanden, 1 übersprungen. Unity 6000.6.8f1 im isolierten VPS-Projekt mit den privaten Abhängigkeiten des Hofes: Serach, Hofweg und Mara 3/3 grün (NUnit-SHA-256 `c915d062d97551692c9be77eab55db725e41db743f20ccba8a4fab755c126c15`). Der erweiterte Serach-Test mit der Prüfung von privatem Modell und roter Emission bestand erneut 1/1 (`65ea3abe61a5a32ecca1e2c31d33ae4068b18aa9e6378dec018acd236a962114`). Kein Eingriff in den laufenden Palisade-Haupteditor; er führt den älteren Vorläufer. Keine privaten Assets im PR.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:8bcd7d849ef9909caa2c9abe5d66b5dd5a6e49db243875c90545271e160db554 -->
+
+## Serach: Dialogquelle und fortdauernde Erstbegegnung (#6, Zwischenstand)
+
+Der Owner hat den Entwurf ASCHENWACHT bereitgestellt. Die Erstbegegnung verwendet nun seine Zeilen für Schweigen, die Identitätsfrage und die Frage nach der Krypta. Im Unterschied zum oben beschriebenen Stand von #7 erzeugt die erste ausdrücklich gewählte Antwort eine neutrale, einmalige Erinnerung im bestehenden NPC-Archiv. Ein bloß geöffnetes oder abgebrochenes Gespräch speichert nichts; weitere Textseiten halten die Simulation an. Questfortschritt oder Vertrauenswerte werden dadurch nicht vergeben.
+
+CoreVerification bestand mit 27.434 Assertions; der historische Altformat-Test blieb unverändert. Unity 6000.6.8f1 bestand im isolierten VPS-Projekt Serach, Hofweg und Mara (3/3, keine Skips, XML SHA-256 `d33bb607d684df0ed1f21a2c6bcf29e2247c8ef00e80a3ddf5e8bba6347cada8`). Ein vorheriger gezielter Test zeigte, dass ein schneller zweiter Klick eine wartende Antwort verwerfen konnte; der grüne Lauf prüft die Korrektur. 73 Preflight-Fälle liefen, einer wurde mangels privater Fixture übersprungen. Die privaten Assets und isolierten PlayerPrefs wurden nicht veröffentlicht.
+
+Die komplette Quest #6 ist offen: Der Vorhof lässt sich nach dem Übergang ins Dorf derzeit nicht erneut betreten. Ein zugänglicher Rückweg ist notwendig, damit die im vorhandenen Hof vorgesehenen Questorte und Serach später erreichbar bleiben. Die Schwellen und konkreten Folgen der Abschlüsse, die späteren Flammenentscheidungen, Handel, vollständige Lore und Stimme sind weiterhin offen. Der Owner hat vorläufig nicht ausgeschriebene Namen und eine Grabinschrift vorgegeben; der genaue Bezug seines genannten Kindergartens zur vorhandenen Chorkapelle ist angefragt. Der aktuelle Haupteditor ist älter und lokal abweichend und enthält diesen Zwischenstand noch nicht. Neuro Director: Weltgestaltung, Persistenz und Testing enthielten sich ohne Issue-Eingaben; die Quellrevision des Snapshots wurde nicht verifiziert. Das DOCX bleibt bis zur gesonderten Ownerfreigabe unverändert.
+
 ## Schmuckbeute mit reproduzierbaren Affixen
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 
