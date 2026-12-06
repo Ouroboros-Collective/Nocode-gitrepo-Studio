@@ -955,3 +955,40 @@ Grenzen: Die PlayMode-Tests sind nicht gelaufen; sie brauchen den Haupteditor mi
 Nächste Schritte: nativ im Haupteditor `HauntedMansionRouteTests.PlaceMansionCandleOnceAndRestoreItAfterRestart` (Gästebuch-Ablauf) und `WalkToTheMansionRestartAtTheEntranceAndReturnToTheVillage` (Leseplatz und Kerzenlicht), dazu `MansionWestLibraryReadingRoomEditModeTests`; danach Rotwellen und Klippenburg (offene Owner-Fragen) und die Regionalhöfe auf den BorderlandMaps.
 
 Owner-Dokument: Das Evidenz-Logbuch (DOCX) ist für das Gästebuch nicht fortgeschrieben; der Rückschrieb wartet auf die Freigabe des Owners.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:dee5adb6eb152da9b4c23eced9e26787937db13ca35fca4ff5e61e756b9cccc1 -->
+
+## Totenhain verschlankt · 6. Dezember 2026
+
+Basis 1450204541f24b49861461a90c3fd1175976058f; vorbereiteter Editor-Arbeitsbaum 107f4efc9d263008ffbb86d98cf598f9a9c3ebae, danach Owner-Wahl des alten Schreins übernommen. Die Schwelle nutzt leichtere Türme und den Kreuzgangbogen, die Westmauer vier Bogenruinen und sechs niedrige Mauerreste. Asche-Quad und Moosplatten ersetzen verdeckten Boden und Wege; Grabsteine und Pflanzen sind reduziert. Die 48 Familiengrab-Zeilen behalten Positionen und Maße, 18 Modellnamen ändern sich. Die drei Builder ersetzen nur eigene Gruppen; Material- und Mesh-Referenzen bleiben erhalten.
+
+Im Haupteditor Unity 6000.6.8f1 wurde nach offline bestandenem Editor-Kompilierreplay ausschließlich Pass 1 neu gebaut. Quelle OssuaryAuthoring.cs SHA-256 bdda2a618dffe9447044688b6db118f0905e1d17136876b3bb90d92393e5e1a0, Hof-Prefab f01abbe64e9e8789615d04087790bced346b663343f30fdfe07b9a279d7d5e8b. Die echte Zählung nach Renderern ergibt **1.370.961 von höchstens 1.400.000 Dreiecken**. AschenwachtCourtArtTests 2/2, NeueGrabgruppenAmSpielweg 1/1 und OssuaryKeepsItsSlateLightAndStairsUnderDauernacht 1/1 bestanden. Die temporäre Foto-Sonde und ihre Meta-Datei wurden entfernt.
+
+Auf dem öffentlichen Arbeitsstand: CoreVerification 27.006 Assertions, statischer Unity-Preflight bestanden, 73 Preflight-Tests mit einem Skip. CourtLayout.cs aus der alten Stationstabelle und der geänderten CSV bytegleich regeneriert, SHA-256 02140644ede2d4da203995e7535ffb5e6a586f266b643e2dc8e53d7d0e1be831. Neuro Director object_placement auf main-Pin 1450204 gab keine Empfehlung (ABSTAIN).
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:b6146d3a3dae3160b90fdeedfa142cb7d7dcefd692259f2a622c858fa65cab31 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:6b736c526192f726246ccb0fb1d54d0c93781dc942e76f49531195cf4a5a69c2 -->
+
+Der Haupteditor enthält eine ältere Ossarium-Testdatei ohne OssuaryFallbackStandsWhereTheCoreBlocksAndOnItsHeights. Dieser Test bestand 1/1 in einer getrennten Kopie von main 1450204541f24b49861461a90c3fd1175976058f mit Unity 6000.6.8f1 und Unity CLI 1.3.0; NUnit-Bericht SHA-256 229085aa64efef0ef0c11ee4ffe6feebc772c12433e5ba64304c2c44410bc0e4. Die Gehprobe unterscheidet sich vom öffentlichen Test nur im Umgang mit fehlender Privatkunst; beim Lauf war die Kunst vorhanden. Die Tests im Haupteditor belegen dessen Stand und die genannten Quell- und Prefab-Hashes, nicht einen vollständigen Checkout des späteren PR. Kein Gerätetest. Das DOCX-Logbuch wartet auf Owner-Freigabe. Der automatische native main-Lauf meldete zuvor JOB_TIMEOUT_RECONCILE_EXISTING_EFFECTS.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:c2cc8a5cf0b50eb4547ceccd7833316bf354576fec205d0d3e6322975ed794dc -->
+
+Vollständiges EditMode auf der getrennten Kopie mit den fünf geänderten Code- und Datendateien und den kopierten Hof- und Gruft-Prefabs: 437 Tests, davon 381 bestanden, 7 fehlgeschlagen, 49 übersprungen. Die Kopie hat unvollständige Privatkunst (Intake zählt 234 statt mindestens 791 Assets). Drei Tests scheitern an einer Quelldatei, die nur im Haupteditor vorhanden ist. Zwei Kunsttests scheitern an Mesh beziehungsweise Material; auch dort fehlen in der Kopie zahlreiche Prefab-Referenzen, die Ursachen sind nicht abschließend geklärt. Der siebte ist PlayerDeviceTests: ResourceLandPresentation.cs enthält schon auf der unveränderten Basis Input-Aufrufe ohne den vom Test verlangten Alias. Das vollständige PlayMode wurde in derselben Kopie gestartet; Ergebnis steht aus. EditMode-NUnit SHA-256 5e0a1c4e73943e377f6d87a03fadbd242c24fda997a9b68b4f55cb56867f7115. Die privaten Prüfdateien unterscheiden sich vom Haupteditor; siehe gezielte Tests oben.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+
+<!-- /coderabbit-ai-generated:v1 -->
