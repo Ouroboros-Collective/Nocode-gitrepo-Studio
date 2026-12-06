@@ -14,6 +14,13 @@ namespace AreArpg.UnityClient
         private const ulong DemoSeed = 0xA11CE2026UL;
         private bool _entryProfile;
         // Licensed resource packs are installed independently of the public source checkout.
+        private void EnableInstalledJewelry()
+        {
+            foreach (string key in JewelryItem.ModelKeys)
+                if (Resources.Load<GameObject>("ARE/Visuals/Jewelry/" + key) == null) return;
+            _game.Progression.EnableJewelryDrops();
+        }
+
         internal static LootCatalog InstalledEquipmentCatalog()
         {
             if (Resources.Load<TextAsset>("ARE/GearBanks/glut") == null) return LootCatalog.Version2;
@@ -126,8 +133,13 @@ namespace AreArpg.UnityClient
                 _storageFault = true;
                 Debug.LogError("Combat health checkpoint does not match the loaded encounter.");
             }
-            if (!_storageFault) _game.Progression.Equipment.Enable(_game.Progression);
+            if (!_storageFault)
+            {
+                _game.Progression.Equipment.Enable(_game.Progression);
+                EnableInstalledJewelry();
+            }
             _savedWeaponLevels = WeaponLevelSum(_game.Progression);
+            _savedJewelryCount = _game.Progression.Jewelry.Count;
             if (_game.IsVillage)
                 _message = "Aschengrenze: Lager, Wache und Nordpass. Deine Taten bleiben in Erinnerung.";
             if (_game.Progression.EntryAct == 1)
@@ -176,6 +188,7 @@ namespace AreArpg.UnityClient
         /// <summary>Sum of all weapon skill levels at the last save or load. A different sum is a level-up (an
         /// attack or a shield block) that must reach the save slot even when nothing died.</summary>
         private int _savedWeaponLevels;
+        private int _savedJewelryCount;
 
         private static int WeaponLevelSum(CharacterProgression progress)
         {
@@ -233,6 +246,7 @@ namespace AreArpg.UnityClient
                 return;
             }
             _savedWeaponLevels = WeaponLevelSum(progress);
+            _savedJewelryCount = progress.Jewelry.Count;
         }
 
         private static void RestoreCheckpointSlot(string key, string checkpoint)
@@ -1583,6 +1597,9 @@ namespace AreArpg.UnityClient
                 _atmosphere.ObserveTick(_game, oldX, oldZ, oldHealth);
                 SaveWeaponLevelUps(); // a shield trains on incoming attacks inside the step
                 if ((_game.Progression.Road.Started || _game.Progression.Investigation.Active) && _game.CurrentTick % 10 == 0) SaveCharacter();
+                // Companion and NPC victories can award jewelry without producing a player impact.
+                // A different save in this tick already updates the saved count and needs no duplicate write.
+                else if (!_storageFault && _game.Progression.Jewelry.Count != _savedJewelryCount) SaveCharacter();
                 if ((_game.Progression.EntryAct >= 2 || _game.CryptCleared) && _game.AtAnyPassage)
                 {
                     AdvanceCrypt();

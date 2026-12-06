@@ -996,7 +996,50 @@ Nachprüfung: Mit der im Haupteditor vorhandenen Schmiedequelle bestehen in der 
 
 <!-- coderabbit-ai-generated-section:v1:8115754179a9c8c1d497096b19111dbdc78077dbc29eb29b79a8a661c849340a -->
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:59b35a6138a9e780d6ab1353a7d34d42e193fa02c9e3d1f2820e40c5d0fee86a -->
+
 ResourceLandPresentation umgeht auf der öffentlichen Basis und im älteren Haupteditor die vereinbarte PlayerDevice-Eingabeschnittstelle. Der neue Verhaltenstest WildwoodRoutePollReadsTheScriptedDevice fiel im Haupteditor vor der Reparatur, weil die simulierte J-Taste nicht gelesen wurde. Ein Alias pro Quellstand korrigiert den Pfad, ohne den älteren Editor durch die neuere Datei zu ersetzen. Nach Offline-Kompilierung und Reload bestanden PlayerDeviceTests im Haupteditor und in der getrennten öffentlichen Testkopie jeweils 3/3. Der Wildwald-Rundweg im Haupteditor bestand ebenfalls; dieser Teststand unterscheidet sich vom öffentlichen. Der Core-Lauf 27.006 wird wiederverwendet, da seine Quellen unverändert sind; Preflight 73, davon einer übersprungen. Neuro Director: testing enthielt sich; user_interface verwies allgemein auf Qualitätsepic 48. Kein vollständiger Spiel- oder Gerätetest für die Eingabekorrektur. Nach der Reparatur meldete die Konsole zunächst 0 Fehler und 22 Warnungen. Eine spätere Assetklassifikation im älteren Haupteditor scheiterte mit Unity VirtualArtifacts-Ladefehlern: Die Konsole meldete danach 45 Fehler, die Ursache ist ungeklärt. Ein gezielter Neuimport eines betroffenen Meshs und Prefabs stellte dessen Ladbarkeit nicht wieder her. Vorheriger und korrigierter Eingabestand liegen unter /srv/ashen-source/playerdevice-20261206; Totenhain-Sicherung unter /srv/ashen-source/backup-editor-totenhain-restored-20261206, 47 Dateien per Hash abgeglichen. Die Sicherungen sind auf demselben VPS und bilden nicht den gesamten Editor ab. DOCX-Fortschreibung wartet auf Owner-Freigabe.
+
+## Schmuckbeute mit reproduzierbaren Affixen
+
+Director-Routing: Asset Pipeline, Economy & Loot und Save & Persistence. Der aktualisierte Unity-Cloud-Katalog enthielt 13 Schmuck-Prefabs. Der vorhandene Director stellte 12 URP-Varianten des Accessoire-Pakets bereit. Der native WorldForge-Import prüfte Quellen, GUIDs und Pfade; Unity konnte alle zwölf Modelle mit Meshes und URP-Materialien laden. Das Seilamulett aus Oni Valley blieb am Director-Gate `UNSUPPORTED_CLOUD_SOURCE_FORMAT:.shadergraph` hängen; es ist nicht im v1-Pool. Private Paketinhalte bleiben auf dem Editor-Host.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:85aab8d51b5ccb603f73f025636c9c4164ff1b0b240818ceb1b534ebe1a0b837 -->
+
+Ein unabhängiger Wurf pro gutgeschriebenem Sieg gibt Schmuck direkt in die Tasche. Der Seed des Kampforts und die fortlaufende Abschlussnummer bestimmen Wurf, Modell, Affix und Wert. Alte Waffenbelege bleiben unverändert; der neue Save-Abschnitt bleibt aus alten Ständen ohne Schmuck heraus. Ring und Halsplatz sind unabhängig. Der Pool aktiviert sich beim Laufzeitstart, wenn die zwölf Assets als Unity Resources verfügbar sind. CoreVerification: 27.410 Assertions; Preflight: 73 ausgeführt, einer übersprungen (fehlendes privates Fixture). Kein vollständiger PlayMode-Lauf.
+
+Fortsetzung: Die opt-in Aktivierung ging beim Wechsel in ein neu geladenes Gebiet verloren. Der neue Test mit echtem Kryptenkampf und Übergang fiel zunächst; die Korrektur übernimmt die vorhandene Aktivierung bei allen zehn Übergängen auf der öffentlichen Basis und allen acht im älteren Haupteditor, ohne sie im Spielstand zu speichern. CoreVerification: 27.416 Assertions; Preflight: 73 Fälle, einer wegen fehlendem privaten Fixture übersprungen. Der Haupteditor (Palisade `a029b0b` plus vorhandene Änderungen) kompilierte die portierten Änderungen; ein synthetischer Test direkt in Unity bestand Kryptenkampf, Übergang, Schmuckwurf und Save-Roundtrip. Die ursprünglichen sieben Dateien liegen in `jewelry-f62dda4a/travel-continuation/original`. Director-Beratung combat, persistence und testing enthielt sich ohne vorgelegte Issues; die Snapshot-Revision ist nicht unabhängig verifiziert.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:fa67c455c94ccda41a5c394c81873837c93e432e5bfd1831018a227de0e7c0d6 -->
+
+Die direkte Inventarvergabe wurde nach einem Begleitersieg nicht sofort gespeichert: Der neue native PlayMode-Test fand Schmuck im Inventar, aber keinen im unmittelbar gelesenen Spielstand. Die Runtime speichert nun neu erhaltenen Schmuck am Ende des Kampftakts, sofern nicht bereits ein anderer Speicheraufruf in diesem Takt erfolgte; ein erfolgreicher Save aktualisiert den Vergleichsstand. Der unveränderte PlayMode-Test bestand danach 1/1 im Haupteditor. Die ältere Palisade-Runtime wurde getrennt gepatcht und mit Unity SDK 8.0.318 offline kompiliert; das Original liegt unter `jewelry-f62dda4a/travel-continuation/ArenaRuntime.original.cs`. <!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:687ce2ea37721995812f08f6165f7994f30c50fc21717863e7c7a5ee0b9903e6 -->
+
+Nach beiden Tests wurden die vier gesicherten Entry-PlayerPrefs bytegleich zurückgelesen.
+
+<!-- /coderabbit-ai-generated:v1 --> <!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:4a80a8e53601714ab703d71dae21ed356a00f1dd0fa9ecf0583d7c486f5a25d8 -->
+
+Ein vollständiger Spieldurchlauf steht aus. Das ausgeschlossene Seilamulett bleibt außerhalb des Pools.
+
+Weitere Prüfung im Palisade-Haupteditor (Unity 6000.6.8f1, `a029b0b` mit bestehenden Portierungen): Der gezielte PlayMode-Test `JewelryInventoryEquipsBothSlotsAndPersistsThem` bestand 1/1. Ein synthetischer Charakter wählte Ring und Halskette im echten Inventarmenü aus, las die jeweiligen Bonuswerte und legte beide zugleich an. Beide Fundstücke und ihre Werte wurden aus dem gespeicherten Charakter zurückgelesen. Test-Assembly SHA-256 `d3da9f24e6109c4b93f5f2b130ccbb0143eac9d0802fa75f620a92338f36ee0e`. Produktionscode unverändert; Preflight 73 Fälle, 1 privates Fixture übersprungen.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 
