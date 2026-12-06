@@ -12,7 +12,21 @@
 
 <!-- coderabbit-ai-generated-section:v1:9a4b30442aed8e0ed1b6bfb8fd98868673e6b934cdfd35205b1cb9bd2996bb04 -->
 
-- 2026-12-06 [Aschenwacht · Totenhain verschlankt] Drei Ossarium-Builder sind wiederholbar; leichtere Modelle und weniger Pflanzen senken die Hof-Dreiecke. Der alte Schrein mit Westwerk, Votivnische und Gargoyles bleibt auf Owner-Wunsch, die Westmauer ist Ruine; Budget unverändert 1.400.000. Haupteditor nach Pass 1: 1.370.961 Dreiecke, Hof-Kunsttests 2/2, Gehprobe und Ossarium-Lichttest bestanden. Core 27.006, Preflight 73 (1 übersprungen), CourtLayout bytegleich neu erzeugt. Der Fallback-Test von main besteht in einer getrennten Unity-Kopie; vollständiges EditMode in einer Kopie mit unvollständigen Privatdaten: 381 bestanden, 7 fehlgeschlagen, 49 übersprungen; vollständiger PlayMode-Lauf gestartet; kein Gerätetest. [Einzelheiten](docs/evidence/quality-sky-20261116/logbook-handoff.md).
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:0fe5af4aeb6cb0dbd7284221d9b874c073aa8a6ccc8d149cf99b30817a92c9d7 -->
+
+- 2026-12-06 [Aschenwacht · Totenhain verschlankt] Drei Ossarium-Builder sind wiederholbar; leichtere Modelle und weniger Pflanzen senken die Hof-Dreiecke. Der alte Schrein mit Westwerk, Votivnische und Gargoyles bleibt auf Owner-Wunsch, die Westmauer ist Ruine; Budget unverändert 1.400.000. Haupteditor nach Pass 1: 1.370.961 Dreiecke, Hof-Kunsttests 2/2, Gehprobe und Ossarium-Lichttest bestanden. Core 27.006, Preflight 73 (1 übersprungen), CourtLayout bytegleich neu erzeugt. Der Fallback-Test von main besteht in einer getrennten Unity-Kopie; vollständiges EditMode in einer Kopie mit unvollständigen Privatdaten: 381 bestanden, 7 fehlgeschlagen, 49 übersprungen; vollständiger PlayMode-Lauf nach 1.200 s ohne Ergebnis abgebrochen; kein Gerätetest. [Einzelheiten](docs/evidence/quality-sky-20261116/logbook-handoff.md).
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:8a67c2960e1dd44aa0aa972db00c4b0f5f0463645f3f65e9b4f875100d1253a3 -->
+
+- 2026-12-06 [Wildwald · Eingabe] ResourceLandPresentation liest Eingaben über PlayerDevice. Der neue Verhaltenstest fiel vor der Reparatur; danach bestanden PlayerDeviceTests im Haupteditor und in der öffentlichen Testkopie jeweils 3/3. Die Wildwald-Gehprobe im Haupteditor bestand. Eine spätere private Assetprüfung scheiterte an Unity-Ladefehlern; deren Ursache bleibt offen. Nur Totenhain-Dateien sowie voriger und korrigierter Eingabestand sind lokal gesichert; kein vollständiges oder externes Backup.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 

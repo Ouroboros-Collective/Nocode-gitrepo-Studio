@@ -982,7 +982,25 @@ Der Haupteditor enthält eine ältere Ossarium-Testdatei ohne OssuaryFallbackSta
 
 <!-- coderabbit-ai-generated-section:v1:c2cc8a5cf0b50eb4547ceccd7833316bf354576fec205d0d3e6322975ed794dc -->
 
-Vollständiges EditMode auf der getrennten Kopie mit den fünf geänderten Code- und Datendateien und den kopierten Hof- und Gruft-Prefabs: 437 Tests, davon 381 bestanden, 7 fehlgeschlagen, 49 übersprungen. Die Kopie hat unvollständige Privatkunst (Intake zählt 234 statt mindestens 791 Assets). Drei Tests scheitern an einer Quelldatei, die nur im Haupteditor vorhanden ist. Zwei Kunsttests scheitern an Mesh beziehungsweise Material; auch dort fehlen in der Kopie zahlreiche Prefab-Referenzen, die Ursachen sind nicht abschließend geklärt. Der siebte ist PlayerDeviceTests: ResourceLandPresentation.cs enthält schon auf der unveränderten Basis Input-Aufrufe ohne den vom Test verlangten Alias. Das vollständige PlayMode wurde in derselben Kopie gestartet; Ergebnis steht aus. EditMode-NUnit SHA-256 5e0a1c4e73943e377f6d87a03fadbd242c24fda997a9b68b4f55cb56867f7115. Die privaten Prüfdateien unterscheiden sich vom Haupteditor; siehe gezielte Tests oben.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:2041c72e767a52813f9917ba522ac9cf06a2770652ebcbaba95a0245ecad09de -->
+
+Vollständiges EditMode auf der getrennten Kopie mit den fünf geänderten Code- und Datendateien und den kopierten Hof- und Gruft-Prefabs: 437 Tests, davon 381 bestanden, 7 fehlgeschlagen, 49 übersprungen. Die Kopie hat unvollständige Privatkunst (Intake zählt 234 statt mindestens 791 Assets). Drei Tests scheitern an einer Quelldatei, die nur im Haupteditor vorhanden ist. Zwei Kunsttests scheitern an Mesh beziehungsweise Material; auch dort fehlen in der Kopie zahlreiche Prefab-Referenzen, die Ursachen sind nicht abschließend geklärt. Der siebte ist PlayerDeviceTests: ResourceLandPresentation.cs enthält schon auf der unveränderten Basis Input-Aufrufe ohne den vom Test verlangten Alias. Das vollständige PlayMode wurde in derselben Kopie nach 1.200 s ohne Ergebnis beendet (TEST_TIMED_OUT). EditMode-NUnit SHA-256 5e0a1c4e73943e377f6d87a03fadbd242c24fda997a9b68b4f55cb56867f7115. Die privaten Prüfdateien unterscheiden sich vom Haupteditor; siehe gezielte Tests oben.
+
+Nachprüfung: Mit der im Haupteditor vorhandenen Schmiedequelle bestehen in der getrennten Kopie alle drei Schmiedetests. Brennerhof- und Rüstungstest bestehen im Haupteditor, wo ihre Asset-Referenzen vorhanden sind. Der Haupteditor zählt 2.731 private GameObject-Assets; die neuere Klassifikationsprüfung wurde dort nicht ausgeführt.
+
+## Wildwald-Eingabe · 6. Dezember 2026
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:8115754179a9c8c1d497096b19111dbdc78077dbc29eb29b79a8a661c849340a -->
+
+ResourceLandPresentation umgeht auf der öffentlichen Basis und im älteren Haupteditor die vereinbarte PlayerDevice-Eingabeschnittstelle. Der neue Verhaltenstest WildwoodRoutePollReadsTheScriptedDevice fiel im Haupteditor vor der Reparatur, weil die simulierte J-Taste nicht gelesen wurde. Ein Alias pro Quellstand korrigiert den Pfad, ohne den älteren Editor durch die neuere Datei zu ersetzen. Nach Offline-Kompilierung und Reload bestanden PlayerDeviceTests im Haupteditor und in der getrennten öffentlichen Testkopie jeweils 3/3. Der Wildwald-Rundweg im Haupteditor bestand ebenfalls; dieser Teststand unterscheidet sich vom öffentlichen. Der Core-Lauf 27.006 wird wiederverwendet, da seine Quellen unverändert sind; Preflight 73, davon einer übersprungen. Neuro Director: testing enthielt sich; user_interface verwies allgemein auf Qualitätsepic 48. Kein vollständiger Spiel- oder Gerätetest für die Eingabekorrektur. Nach der Reparatur meldete die Konsole zunächst 0 Fehler und 22 Warnungen. Eine spätere Assetklassifikation im älteren Haupteditor scheiterte mit Unity VirtualArtifacts-Ladefehlern: Die Konsole meldete danach 45 Fehler, die Ursache ist ungeklärt. Ein gezielter Neuimport eines betroffenen Meshs und Prefabs stellte dessen Ladbarkeit nicht wieder her. Vorheriger und korrigierter Eingabestand liegen unter /srv/ashen-source/playerdevice-20261206; Totenhain-Sicherung unter /srv/ashen-source/backup-editor-totenhain-restored-20261206, 47 Dateien per Hash abgeglichen. Die Sicherungen sind auf demselben VPS und bilden nicht den gesamten Editor ab. DOCX-Fortschreibung wartet auf Owner-Freigabe.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 
