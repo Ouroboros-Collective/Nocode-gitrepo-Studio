@@ -1,0 +1,36 @@
+using AreArpg.Core;
+
+namespace AreArpg.UnityClient
+{
+    /// <summary>Project the current playable location into sky visibility and world-relative scenery.</summary>
+    public static class WorldHorizonSite
+    {
+        public static bool IsOutdoors(ArenaSimulation game)
+        {
+            if (game == null) return false;
+            // The Wildwood and its mansion forecourt lie under the open sky; the mansion rooms do not.
+            if (game.ActiveResourceLand != null) return !game.ActiveResourceLand.UnderMansionRoof;
+            // The Nordwechsel/Glutklamm rift and the legacy arena (its open camp and the Ember Rift) have their own
+            // landscape; none of them takes an Entry horizon plate, all lie under the open sky.
+            bool legacyArena = game.Progression.EntryAct == 0 && game.InsidePlace == VillagePlace.None && !game.InDungeon && !game.InJourneyCave;
+            return For(game) != null || game.InNordwechselRift || legacyArena;
+        }
+
+        public static string For(ArenaSimulation game)
+        {
+            if (game == null || game.ActiveResourceLand != null || game.InsidePlace != VillagePlace.None || game.InDungeon || game.InJourneyCave) return null;
+            if (game.InKilnYard) return "kiln";
+            if (game.InCourt) return game.PlayerZmm >= CourtLayout.BellCourtZmm ? "bellcourt" : "forecourt";
+            switch (game.CurrentAreaId)
+            {
+                case 2: return "village";
+                case 3: return "ash_road";
+                case 4: return "mill";
+                case 8: return "west_forest";
+                case 10: return "freight";
+                case 11: return "forest_road";
+                default: return null;
+            }
+        }
+    }
+}

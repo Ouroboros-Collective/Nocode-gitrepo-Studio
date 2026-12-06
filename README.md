@@ -1,133 +1,76 @@
-# 🌌 Sovereign Studio V3: The Autonomous Repository Architect
+# ARE / Ashen Crypt
 
-[![Engine: Vite](https://img.shields.io/badge/Engine-Vite-646CFF?logo=vite)](https://vitejs.dev/)
-[![Bridge: Capacitor 6](https://img.shields.io/badge/Bridge-Capacitor%206-119EFF?logo=capacitor)](https://capacitorjs.com/)
-[![Process: Draft PR Guardrails](https://img.shields.io/badge/Process-Draft%20PR%20Guardrails-000000?logo=githubactions)](https://github.com/features/actions)
-[![Runtime: Brain Gated](https://img.shields.io/badge/Runtime-Brain%20Gated-6D28D9)](docs/SOVEREIGN_READER.md)
+**An original dark-fantasy action-RPG prototype built with Unity 6.** Explore the crypt, fight monsters, collect loot, and help shape the project.
 
-## 📖 Practical Reader
+> This is an independent prototype—not a Diablo IV replica, not an MMO, and not affiliated with Blizzard. It does not use Diablo IV/Fenris source code or proprietary game assets.
 
-Start here for the current functional structure, tools, skills, guardrails and best practices:
+<p align="center">
+  <a href="https://arelogic.space"><strong>🌐 Project website</strong></a> ·
+  <a href="https://github.com/OuroborosCollective/ARPG-ARE-D4SC-LOGIC"><strong>📦 Browse the source</strong></a> ·
+  <a href="https://github.com/OuroborosCollective/ARPG-ARE-D4SC-LOGIC/stargazers"><strong>⭐ Star / vote for the project</strong></a> ·
+  <a href="https://github.com/OuroborosCollective/ARPG-ARE-D4SC-LOGIC/fork"><strong>🍴 Fork and experiment</strong></a>
+</p>
 
-- [`docs/SOVEREIGN_READER.md`](docs/SOVEREIGN_READER.md) — practical map of repo loading, readiness scoring, brain-gated packages, functional guards, draft PR publishing, tests and anti-patterns.
+<p align="center">
+  <img alt="Unity 6" src="https://img.shields.io/badge/Unity-6-black?logo=unity">
+  <img alt="C sharp" src="https://img.shields.io/badge/language-C%23-512BD4">
+  <img alt="Prototype" src="https://img.shields.io/badge/status-prototype-orange">
+  <a href="https://github.com/OuroborosCollective/ARPG-ARE-D4SC-LOGIC/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/OuroborosCollective/ARPG-ARE-D4SC-LOGIC?style=social"></a>
+  <a href="https://github.com/OuroborosCollective/ARPG-ARE-D4SC-LOGIC/network/members"><img alt="GitHub forks" src="https://img.shields.io/github/forks/OuroborosCollective/ARPG-ARE-D4SC-LOGIC?style=social"></a>
+</p>
 
----
+## Help the project get noticed
 
-## 🏛 Architectural Manifesto
+- **Star the repository** to show your support and help others discover it.
+- **Fork it** to explore the code and make your own non-commercial experiments.
+- **Open an issue** to suggest a feature, report a reproducible problem, or share feedback:
+  [Create an issue](https://github.com/OuroborosCollective/ARPG-ARE-D4SC-LOGIC/issues/new/choose).
+- **Share the project website:** [arelogic.space](https://arelogic.space).
+- Contributions and constructive feedback are welcome. Please open an issue before starting substantial changes so ideas can be discussed.
 
-Sovereign Studio V3 is a repository workbench for turning loaded GitHub repository snapshots into visible, guarded implementation packages and draft pull requests. It is built around one strict principle: autonomous-feeling workflows must still pass through visible preview, functional guards and deliberate user action before GitHub writes happen.
+## What is implemented
 
----
+- A standalone C# integer simulation shared by Unity and a .NET verification runner.
+- A small single-player gameplay loop: movement, obstacle sliding, monster pursuit and attacks, combat actions, loot pickup, upgrades, death, and restart.
+- A procedural demo arena, isometric follow camera, and mobile-friendly control zones.
+- Persistent local character progression and mastery, repeatable crypt runs, and a second chapter prototype.
+- Core regression tests and workflows for testing and opt-in Unity builds.
 
-## 🏗 Current Functional Chain
+This is an evolving vertical slice. It is **not** a finished game or an online multiplayer/MORPG service. Unity Editor, Play Mode, and Android APK/device execution remain unverified; see [docs/EVIDENCE.md](docs/EVIDENCE.md).
 
-```mermaid
-graph TD
-    A[GitHub Repo URL + optional PAT] --> B[Real Repo Tree Loader]
-    B --> C[Repo Launch Readiness Panel]
-    C --> D[Sovereign Action Builder]
-    D --> E[Brain-Gated Implementation Package]
-    E --> F[Functional Guards]
-    F --> G[Preview: Summary + Brain]
-    G --> H[Draft PR Publisher]
-    H --> I[GitHub Branch + Commit + Draft PR]
-```
+## Try the core tests
 
----
-
-## 🧩 Core Modules & Responsibilities
-
-### 1. GitHub ingestion
-
-- [`src/features/github/hooks/useGithubRepo.ts`](src/features/github/hooks/useGithubRepo.ts): loads real GitHub tree entries, supports default branch fallback and optional PAT use for private repositories.
-- [`src/features/github/utils.ts`](src/features/github/utils.ts): parses and normalizes GitHub repository URLs.
-- [`src/features/github/githubPackagePublisher.ts`](src/features/github/githubPackagePublisher.ts): validates generated files, creates a branch/tree/commit and opens a draft PR.
-
-### 2. Readiness and reader layer
-
-- [`src/features/product/runtime/repoLaunchReadiness.ts`](src/features/product/runtime/repoLaunchReadiness.ts): launch readiness score, grade, risk register, owner checklist and launch package markdown.
-- [`src/features/product/runtime/repoLaunchReadinessFromFiles.ts`](src/features/product/runtime/repoLaunchReadinessFromFiles.ts): converts loaded repo paths into readiness signals.
-- [`docs/SOVEREIGN_READER.md`](docs/SOVEREIGN_READER.md): practical operating guide for tools, skills and best practices.
-
-### 3. Sovereign package runtime
-
-- [`src/features/product/runtime/sovereignRuntime.ts`](src/features/product/runtime/sovereignRuntime.ts): creates brain-gated implementation packages.
-- [`src/features/product/runtime/sovereignPackageFromRepoFiles.ts`](src/features/product/runtime/sovereignPackageFromRepoFiles.ts): builds packages from loaded repo snapshots.
-- [`src/features/product/runtime/sovereignFunctionalGuards.ts`](src/features/product/runtime/sovereignFunctionalGuards.ts): blocks empty snapshots, duplicate generated paths, forbidden paths and incomplete docs packages.
-- [`src/features/product/brain/sovereignBrainContract.ts`](src/features/product/brain/sovereignBrainContract.ts): defines the five-layer Sovereign brain contract.
-
-### 4. Application shell
-
-- [`src/App.tsx`](src/App.tsx): wires repo loading, readiness panel, action builder, brain preview and draft PR publishing.
-- [`src/features/product/components/RepoReadinessPanel.tsx`](src/features/product/components/RepoReadinessPanel.tsx): visible score, rail, risk register, owner checklist and launch markdown.
-
----
-
-## ⚙️ Guarded Workflow
-
-1. Load a real GitHub repository tree.
-2. Convert repo paths into readiness signals.
-3. Show readiness score, risks and owner checklist.
-4. Build a Sovereign package from mission + repo snapshot.
-5. Enforce functional guards.
-6. Show summary and brain preview.
-7. Publish only as a draft PR and only after explicit user action.
-
-No default-branch writes from the UI. No generated file can bypass guards before publishing.
-
----
-
-## 🛠 Tech Stack Specification
-
-| Component | Technology |
-| :--- | :--- |
-| **Frontend** | React, TypeScript, Vite |
-| **Mobile Bridge** | Capacitor Android |
-| **Repo Access** | GitHub REST API |
-| **Runtime Guardrails** | TypeScript runtime checks |
-| **Testing** | Vitest |
-| **Publishing** | Draft PR branch/tree/commit flow |
-
----
-
-## 🚀 Getting Started
+You need the .NET SDK:
 
 ```bash
-npm install
-npm run dev
+dotnet run --project Tests/CoreVerification/CoreVerification.csproj --configuration Release
 ```
 
-Recommended verification before merging larger changes:
+## Open in Unity
 
-```bash
-npm run type-check
-npm run lint
-npm run test:run
-npm run build:web
+1. Open the repository root in **Unity 6000.6.8f1**.
+2. Use **ARE ARPG > 1. Prepare Demo Scene** to create the demo scene.
+3. Press **Play**. Move with **WASD / arrow keys**, use skills **1–4**, pick up loot with **E**, and restart with **R**.
+
+Android builds require Unity Android modules and a valid Unity license.
+
+## Contributing
+
+Ideas, bug reports, documentation improvements, and code contributions are welcome. Start with [open issues](https://github.com/OuroborosCollective/ARPG-ARE-D4SC-LOGIC/issues) or [create an issue](https://github.com/OuroborosCollective/ARPG-ARE-D4SC-LOGIC/issues/new/choose).
+
+## Usage and permissions
+
+The project owner permits **private, non-commercial experimentation and tinkering** and welcomes people who want to help improve the project. **Commercial use requires the owner's prior permission.** Contact the owner through [GitHub](https://github.com/OuroborosCollective) to discuss permission.
+
+This repository currently has **no standard open-source license**. Public visibility alone does not grant permission to reuse, redistribute, or commercially exploit the code or other project materials. Permission for private tinkering is the owner's stated intent, but it is not a substitute for a reviewed license covering contributions and redistribution.
+
+Check the terms of every asset and third-party dependency separately.
+
+## Links
+
+- Website: https://arelogic.space
+- Repository: https://github.com/OuroborosCollective/ARPG-ARE-D4SC-LOGIC
+- Issues: https://github.com/OuroborosCollective/ARPG-ARE-D4SC-LOGIC/issues
+- Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- Verification: [docs/EVIDENCE.md](docs/EVIDENCE.md)
 ```
-
----
-
-## 🧪 Structure Tests
-
-Important guard tests:
-
-- `src/features/github/utils.test.ts`
-- `src/features/github/githubPackagePublisher.test.ts`
-- `src/features/product/runtime/repoLaunchReadiness.test.ts`
-- `src/features/product/runtime/repoLaunchReadinessFromFiles.test.ts`
-- `src/features/product/runtime/sovereignFunctionalGuards.test.ts`
-- `src/features/product/runtime/sovereignPackageFromRepoFiles.test.ts`
-- `src/features/product/runtime/sovereignStructure.test.ts`
-
----
-
-## 📜 Metadata & Versioning
-
-- **Project Name:** Sovereign Studio
-- **Version:** 3.0.0
-- **Current Focus:** guarded repo analysis, brain-gated package generation and draft PR publishing
-
----
-
-This README is the short entry point. The practical operating manual lives in [`docs/SOVEREIGN_READER.md`](docs/SOVEREIGN_READER.md).
