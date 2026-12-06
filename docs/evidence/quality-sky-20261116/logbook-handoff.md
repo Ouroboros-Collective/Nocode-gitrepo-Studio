@@ -1034,7 +1034,19 @@ Der Owner hat den Entwurf ASCHENWACHT bereitgestellt. Die Erstbegegnung verwende
 
 CoreVerification bestand mit 27.434 Assertions; der historische Altformat-Test blieb unverändert. Unity 6000.6.8f1 bestand im isolierten VPS-Projekt Serach, Hofweg und Mara (3/3, keine Skips, XML SHA-256 `d33bb607d684df0ed1f21a2c6bcf29e2247c8ef00e80a3ddf5e8bba6347cada8`). Ein vorheriger gezielter Test zeigte, dass ein schneller zweiter Klick eine wartende Antwort verwerfen konnte; der grüne Lauf prüft die Korrektur. 73 Preflight-Fälle liefen, einer wurde mangels privater Fixture übersprungen. Die privaten Assets und isolierten PlayerPrefs wurden nicht veröffentlicht.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:c036c78801e55a6ecb0100105e71bce28c0777bd8f48ef9cac9e1d6a37c3980a -->
+
 Die komplette Quest #6 ist offen: Der Vorhof lässt sich nach dem Übergang ins Dorf derzeit nicht erneut betreten. Ein zugänglicher Rückweg ist notwendig, damit die im vorhandenen Hof vorgesehenen Questorte und Serach später erreichbar bleiben. Die Schwellen und konkreten Folgen der Abschlüsse, die späteren Flammenentscheidungen, Handel, vollständige Lore und Stimme sind weiterhin offen. Der Owner hat vorläufig nicht ausgeschriebene Namen und eine Grabinschrift vorgegeben; der genaue Bezug seines genannten Kindergartens zur vorhandenen Chorkapelle ist angefragt. Der aktuelle Haupteditor ist älter und lokal abweichend und enthält diesen Zwischenstand noch nicht. Neuro Director: Weltgestaltung, Persistenz und Testing enthielten sich ohne Issue-Eingaben; die Quellrevision des Snapshots wurde nicht verifiziert. Das DOCX bleibt bis zur gesonderten Ownerfreigabe unverändert.
+
+### Folgeschritt: Rückweg aus Aschengrenze
+
+Auf Basis 7cd40192 ergänzt der Arbeitsstand den südlichen Rückweg in den Glockenhof. Der Spieler bleibt in Akt II; der Hofzustand bleibt über den Dorfbesuch erhalten. Besitzerentscheidung: In alten Dorfständen ohne gespeicherten Hofzustand erscheint der Aschbeter mit dem normalen Beutewurf, ohne garantierte Erstbelohnung. Ein bereits dokumentierter Sieg wird nicht wiederholt. Der Dialogentwurf für die Erinnerungsfunken liegt vor; ihre Fundorte, Abschlussschwellen und Folgen bleiben offen.
+
+Der unveränderte Unity-Basislauf meldete 272 bestanden und 62 übersprungen. Der neue Rückkehrtest scheiterte zunächst am fehlenden Durchgang. Unity 6000.6.8f1 bestand nach der Umsetzung alle fünf gezielten Fälle in der isolierten VPS-Kopie, XML SHA-256 39141d2f1b944d5d9ed131ea80b14494a121e97bb5173739efbd46d47fbd94f1. CoreVerification: 27.628 Assertions, einschließlich 64 Beutevergleiche; statischer Preflight bestanden. Kein vollständiger PlayMode-Lauf nach der Umsetzung. Die zuständigen Director-Bereiche enthielten sich; der ältere Snapshot bindet diese Änderungen nicht. Das private DOCX bleibt bis zur Freigabe unverändert.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## Schmuckbeute mit reproduzierbaren Affixen
 

@@ -2,7 +2,21 @@
 
 <!-- coderabbit-ai-generated-section:v1:12b5ffa225f72b3105fb56315483f88fc9afbd3a5ae2a3993a21d721fb4a5f52 -->
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:f745790b33a36d115fbd7fd2d2434550819add03fd137bd0b2421cf4bd3c80fa -->
+
 # ARPG-ARE-D4SC-LOGIC — Memory
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:5e197c288c2c2a20a1267101aa31fa2d3292f89b5ac1092e7c69c8ae5b73af96 -->
+
+- 2026-12-06 [PR #33 · Rückweg zu Serach] Der Dorf-Südausgang führt zurück in den Glockenhof; Hofzustände überstehen den Besuch. Alte Dorfstände ohne Hofhistorie erhalten einen erneut auftauchenden Aschbeter mit normalem Gegner-Beutewurf, ohne garantierte Erstbelohnung (Owner-Entscheid). Erkenntnis: Der bisherige Dorfeintritt verwarf die Hofhistorie; ein fehlender MonoImporter-Block ließ den ersten CI-Preflight scheitern und wurde unter unverändertem GUID ergänzt. Evidenz auf Code-Head a0915679e5c6fcf838b24101dfcaef7e3df1afa5: Core 27.628 Assertions, Unity-PlayMode 5/5 in isolierter VPS-Kopie; mit korrigierten Testmetadaten Unity 1/1 und Preflight 73 Fälle (1 übersprungen). Vollständiger PlayMode nach Änderung und Gerätetest offen. [Übergabe](docs/evidence/quality-sky-20261116/logbook-handoff.md).
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 - 2026-12-06 [PR #32 · Totenhain, Wildwald, Schmuck und Serach] Hofkunst und Eingabe angepasst; zwölf Schmuckvarianten mit deterministischen Affixen sowie Serachs erstes Gespräch und gespeicherte Begegnung ergänzt. Erkenntnis: Der laufende Haupteditor besitzt einen älteren, abweichenden Serach-Stand; die Quest und ihr Rückweg bleiben offen. Evidence auf Code-Head 79df02625b77b1742c831c09176ab2b94ff69db6: Core 27.434 Assertions, gezielte isolierte Unity-PlayMode-Prüfung 3/3, Haupteditor-Hofkunst 2/2; GitHub-CI Core, Neural Hub und Chromium grün, Unity-Job übersprungen. Frühere vollständige Tests in einer anderen Kopie waren teilweise fehlgeschlagen beziehungsweise unvollständig; kein Gerätetest. [Übergabe](docs/evidence/quality-sky-20261116/logbook-handoff.md).
 
