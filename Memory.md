@@ -1,4 +1,12 @@
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:12b5ffa225f72b3105fb56315483f88fc9afbd3a5ae2a3993a21d721fb4a5f52 -->
+
 # ARPG-ARE-D4SC-LOGIC — Memory
+
+- 2026-12-06 [PR #32 · Totenhain, Wildwald, Schmuck und Serach] Hofkunst und Eingabe angepasst; zwölf Schmuckvarianten mit deterministischen Affixen sowie Serachs erstes Gespräch und gespeicherte Begegnung ergänzt. Erkenntnis: Der laufende Haupteditor besitzt einen älteren, abweichenden Serach-Stand; die Quest und ihr Rückweg bleiben offen. Evidence auf Code-Head 79df02625b77b1742c831c09176ab2b94ff69db6: Core 27.434 Assertions, gezielte isolierte Unity-PlayMode-Prüfung 3/3, Haupteditor-Hofkunst 2/2; GitHub-CI Core, Neural Hub und Chromium grün, Unity-Job übersprungen. Frühere vollständige Tests in einer anderen Kopie waren teilweise fehlgeschlagen beziehungsweise unvollständig; kein Gerätetest. [Übergabe](docs/evidence/quality-sky-20261116/logbook-handoff.md).
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- coderabbit-ai-generated:v1 -->
 
