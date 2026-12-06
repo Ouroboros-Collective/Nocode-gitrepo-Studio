@@ -1,4 +1,47 @@
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:12b5ffa225f72b3105fb56315483f88fc9afbd3a5ae2a3993a21d721fb4a5f52 -->
+
 # ARPG-ARE-D4SC-LOGIC — Memory
+
+- 2026-12-06 [PR #32 · Totenhain, Wildwald, Schmuck und Serach] Hofkunst und Eingabe angepasst; zwölf Schmuckvarianten mit deterministischen Affixen sowie Serachs erstes Gespräch und gespeicherte Begegnung ergänzt. Erkenntnis: Der laufende Haupteditor besitzt einen älteren, abweichenden Serach-Stand; die Quest und ihr Rückweg bleiben offen. Evidence auf Code-Head 79df02625b77b1742c831c09176ab2b94ff69db6: Core 27.434 Assertions, gezielte isolierte Unity-PlayMode-Prüfung 3/3, Haupteditor-Hofkunst 2/2; GitHub-CI Core, Neural Hub und Chromium grün, Unity-Job übersprungen. Frühere vollständige Tests in einer anderen Kopie waren teilweise fehlgeschlagen beziehungsweise unvollständig; kein Gerätetest. [Übergabe](docs/evidence/quality-sky-20261116/logbook-handoff.md).
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:4e8d140ae7e7325e53097e281ca616d0efad49e36d7bddecbb35f0d958a32571 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:73378e872d93e888361ff3cd12d35b5a5c9cccef09c515ba25a341dc9c1da0c7 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:9a4b30442aed8e0ed1b6bfb8fd98868673e6b934cdfd35205b1cb9bd2996bb04 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:0fe5af4aeb6cb0dbd7284221d9b874c073aa8a6ccc8d149cf99b30817a92c9d7 -->
+
+- 2026-12-06 [Aschenwacht · Totenhain verschlankt] Drei Ossarium-Builder sind wiederholbar; leichtere Modelle und weniger Pflanzen senken die Hof-Dreiecke. Der alte Schrein mit Westwerk, Votivnische und Gargoyles bleibt auf Owner-Wunsch, die Westmauer ist Ruine; Budget unverändert 1.400.000. Haupteditor nach Pass 1: 1.370.961 Dreiecke, Hof-Kunsttests 2/2, Gehprobe und Ossarium-Lichttest bestanden. Core 27.006, Preflight 73 (1 übersprungen), CourtLayout bytegleich neu erzeugt. Der Fallback-Test von main besteht in einer getrennten Unity-Kopie; vollständiges EditMode in einer Kopie mit unvollständigen Privatdaten: 381 bestanden, 7 fehlgeschlagen, 49 übersprungen; vollständiger PlayMode-Lauf nach 1.200 s ohne Ergebnis abgebrochen; kein Gerätetest. [Einzelheiten](docs/evidence/quality-sky-20261116/logbook-handoff.md).
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:8a67c2960e1dd44aa0aa972db00c4b0f5f0463645f3f65e9b4f875100d1253a3 -->
+
+- 2026-12-06 [Wildwald · Eingabe] ResourceLandPresentation liest Eingaben über PlayerDevice. Der neue Verhaltenstest fiel vor der Reparatur; danach bestanden PlayerDeviceTests im Haupteditor und in der öffentlichen Testkopie jeweils 3/3. Die Wildwald-Gehprobe im Haupteditor bestand. Eine spätere private Assetprüfung scheiterte an Unity-Ladefehlern; deren Ursache bleibt offen. Nur Totenhain-Dateien sowie voriger und korrigierter Eingabestand sind lokal gesichert; kein vollständiges oder externes Backup.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 - 2026-12-05 [Mansion · Gästebuch Elin] Im Lesezimmer der Westbibliothek liegt ein offenes Gästebuch auf dem Lesetisch. Wer die Holzschale „Elin“ mitgenommen hat, vergleicht sie dort einmal (Taste E oder Knopf „Schale mit Gästebuch vergleichen“, ausgeführt im festen 100-ms-Schritt); danach zeigt das HUD „Gästebuch · Unter dem Strich steht Elin. Derselbe Name wie auf der Schale.“ (Owner-Freigabe 5.12., Texte wörtlich aus dem Haupteditor). Während eines Wachenkampfs ist der Abgleich gesperrt; gelesen wird nur im Lesezimmer selbst, nicht durch dessen Westwand aus dem Nachbarraum (Review-Befund, im Editor-Original offen). Neuer optionaler Abschnitt `mansion-guest-book.v1=matched`, erst nach der Handlung geschrieben; Laden lehnt ihn ohne mitgenommene Schale (damit auch ohne Kerze und Reisenden) und mit jedem anderen Wert ab; Stände ohne Abschnitt laden und speichern byteidentisch. Erkenntnis: Der „Hüter der Seitenkammer“ (Watch[5]) kann den Leser nicht bis zum Buch verfolgen: Der nächste Wegpunkt liegt 8,2 m, der Lesetisch 27,7 m von seinem Posten (Leine 4,2 m); die Kampfsperre ist dort eine Schutzregel, und ein provozierter Hüter-Kampf endet im Nachspiel durch die Leine vor dem Tisch. Evidence: Core 27.006 ohne Lizenzdaten (Basis `29f45fa` 26.908: Speicherregeln, 69-Takte-Weg zum Tisch, Abstand zur Leine, Raumgrenze), mit privater `Wildwood.bytes` 27.120 (echter Weg, Schale nötig, Sperre im Kampf, einmaliger Abgleich, Readback, Altstand unverändert); unabhängiges Review mit Sonde durch die Westwand, behoben; Kompilierreplay 6/6 ohne Fehler; Preflight 73 OK; Nachspiel des PlayMode-Wegs mit Wachen im Core-Takt: 69 Takte, keine Sichtung, Ende 452297/598258. Readback: gemessen im Arbeitsbaum `feat/mansion-guest-book` auf Basis `29f45fa` mit genau den Code-Dateien des PR-Stands. Die PlayMode-Ergänzungen sind auf diesem Code nicht ausgeführt (offen bis zur nativen main-Prüfung); der Haupteditor führt den Gästebuch-Ablauf in eigener Testfassung, dort heute grün.
 - 2026-12-05 [Aschenwacht · Ossarium und Totenhain] Unter der Startgruft führt am Südende des Schiffs eine 6,8 m breite Treppe in die Sarkophaggalerie (-6 m, 33 m breit), eine zweite in die Reliquienhalle (-12 m, 41 m breit, bis z -137 m); es sperren je drei Pfeilerstationen bei |x| 10,5 m (z -52/-64/-76 und -106/-118/-130 m, wie die Kunst), die Hallen-Stirnwände neben den Treppen (|x| 4–17 bzw. 4–21 m bei z -45/-81/-99 m, mit 450 mm Heldenradius) und die sechs Schiffspfeiler bei |x| 15,5 m (Core: Akt 1 südlich z -27 m über `OssuaryCanStand`, Höhe über `OssuaryHeightMm`). Westlich des Vorhofs liegt der Totenhain (84 × 92 m, Tor bei x -44 bis -39 m, 48 Grabgruppen): `CourtLayout.cs` reicht bis x -127,5 m (684 Spalten) und wird aus der öffentlichen Footprint-Datei `Tools/Art/aschenwacht/totenhain_grabgruppen.csv` erzeugt; `ossuary_grid.py` gibt keine Zelle frei, die mehr als 150 mm über oder unter dem Totenhain-Boden liegt. Dazu Gruftlicht, die Builder `OssuaryAuthoring`/`Threshold`/`Grabhain` (nur gitignorierte Pfade, einmal je Prefab) und ohne Kunst Ersatz aus Primitiven für Totenhain und Ossarium. Owner-Freigabe 5.12.; kein neuer Spielstand-Abschnitt. Erkenntnis: Die Review fand Reliquienhallen-Pfeiler 1 m neben der Kunst, fehlende Stirnwände und an den Westecken des alten Hofrahmens 430 freigegebene Zellen bis 1,15 m hoch (Absatz 575 mm zum Totenhain). Jetzt: 0 begehbare Zellen verloren, +1.164 im alten Rahmen, +104.667 westlich, Höhen aller alten begehbaren Zellen gleich, größte Nachbarstufe im neuen Boden 146 mm (alter Hof 150 mm), sieben BFS-Wege zellgleich; keine Heldenmitte näher als 450 mm an Hallenpfeiler oder Stirnwand, das ganze Ossarium von der Gruft erreichbar. `AschenwachtCourtArtTests` zählt nur Halter der Stationstabelle (am Inhalt erkannt, Builder-Kopien heißen „(Clone)“); offline am Haupteditor-Prefab 2.567 Halter = 2.567 Zeilen. Evidence: Core 26.845 (main 26.805 + 40), neun Mutationen gefangen, Kompilierreplay 6/6 ohne Fehler, Preflight 73 OK; `CourtLayout.cs` mit der Werkzeugkette aus `3cd2ba5` neu erzeugt (122.019 Bytes, SHA-256 `02140644ede2…`). Nativ offen: `AschenwachtCourtArtTests`, `OssuaryFallbackStandsWhereTheCoreBlocksAndOnItsHeights`, `OssuaryKeepsItsSlateLightAndStairsUnderDauernacht`, `FriedhofGehprobe`. Risiko: Hof-Prefab mit Builder-Gruppen nach FBX-Zählung ~1,50 Mio. Dreiecke gegen das Tablet-Budget 1,4 Mio.; das Budget-Assert dürfte nativ rot werden. Nicht übernommen: Regionalhöfe, Wachposten, Bärenhöhlen-Galerie, private Kunst. Nativ im Haupteditor: Ossarium-Lichttest grün; Hof-Kunsttest zählt jetzt richtig (2.567 Platzierungen), reißt aber das Tablet-Budget (1.541.911 statt höchstens 1.400.000 Dreiecke, davon 347.570 aus den neuen Buildern). Owner-Entscheid vom 5.12.: Die Totenhain-Kunst wird in einem Folge-PR verschlankt, bis der Hof unter dem Budget liegt; das Budget bleibt.

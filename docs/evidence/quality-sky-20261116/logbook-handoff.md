@@ -955,3 +955,141 @@ Grenzen: Die PlayMode-Tests sind nicht gelaufen; sie brauchen den Haupteditor mi
 Nächste Schritte: nativ im Haupteditor `HauntedMansionRouteTests.PlaceMansionCandleOnceAndRestoreItAfterRestart` (Gästebuch-Ablauf) und `WalkToTheMansionRestartAtTheEntranceAndReturnToTheVillage` (Leseplatz und Kerzenlicht), dazu `MansionWestLibraryReadingRoomEditModeTests`; danach Rotwellen und Klippenburg (offene Owner-Fragen) und die Regionalhöfe auf den BorderlandMaps.
 
 Owner-Dokument: Das Evidenz-Logbuch (DOCX) ist für das Gästebuch nicht fortgeschrieben; der Rückschrieb wartet auf die Freigabe des Owners.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:dee5adb6eb152da9b4c23eced9e26787937db13ca35fca4ff5e61e756b9cccc1 -->
+
+## Totenhain verschlankt · 6. Dezember 2026
+
+Basis 1450204541f24b49861461a90c3fd1175976058f; vorbereiteter Editor-Arbeitsbaum 107f4efc9d263008ffbb86d98cf598f9a9c3ebae, danach Owner-Wahl des alten Schreins übernommen. Die Schwelle nutzt leichtere Türme und den Kreuzgangbogen, die Westmauer vier Bogenruinen und sechs niedrige Mauerreste. Asche-Quad und Moosplatten ersetzen verdeckten Boden und Wege; Grabsteine und Pflanzen sind reduziert. Die 48 Familiengrab-Zeilen behalten Positionen und Maße, 18 Modellnamen ändern sich. Die drei Builder ersetzen nur eigene Gruppen; Material- und Mesh-Referenzen bleiben erhalten.
+
+Im Haupteditor Unity 6000.6.8f1 wurde nach offline bestandenem Editor-Kompilierreplay ausschließlich Pass 1 neu gebaut. Quelle OssuaryAuthoring.cs SHA-256 bdda2a618dffe9447044688b6db118f0905e1d17136876b3bb90d92393e5e1a0, Hof-Prefab f01abbe64e9e8789615d04087790bced346b663343f30fdfe07b9a279d7d5e8b. Die echte Zählung nach Renderern ergibt **1.370.961 von höchstens 1.400.000 Dreiecken**. AschenwachtCourtArtTests 2/2, NeueGrabgruppenAmSpielweg 1/1 und OssuaryKeepsItsSlateLightAndStairsUnderDauernacht 1/1 bestanden. Die temporäre Foto-Sonde und ihre Meta-Datei wurden entfernt.
+
+Auf dem öffentlichen Arbeitsstand: CoreVerification 27.006 Assertions, statischer Unity-Preflight bestanden, 73 Preflight-Tests mit einem Skip. CourtLayout.cs aus der alten Stationstabelle und der geänderten CSV bytegleich regeneriert, SHA-256 02140644ede2d4da203995e7535ffb5e6a586f266b643e2dc8e53d7d0e1be831. Neuro Director object_placement auf main-Pin 1450204 gab keine Empfehlung (ABSTAIN).
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:b6146d3a3dae3160b90fdeedfa142cb7d7dcefd692259f2a622c858fa65cab31 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:6b736c526192f726246ccb0fb1d54d0c93781dc942e76f49531195cf4a5a69c2 -->
+
+Der Haupteditor enthält eine ältere Ossarium-Testdatei ohne OssuaryFallbackStandsWhereTheCoreBlocksAndOnItsHeights. Dieser Test bestand 1/1 in einer getrennten Kopie von main 1450204541f24b49861461a90c3fd1175976058f mit Unity 6000.6.8f1 und Unity CLI 1.3.0; NUnit-Bericht SHA-256 229085aa64efef0ef0c11ee4ffe6feebc772c12433e5ba64304c2c44410bc0e4. Die Gehprobe unterscheidet sich vom öffentlichen Test nur im Umgang mit fehlender Privatkunst; beim Lauf war die Kunst vorhanden. Die Tests im Haupteditor belegen dessen Stand und die genannten Quell- und Prefab-Hashes, nicht einen vollständigen Checkout des späteren PR. Kein Gerätetest. Das DOCX-Logbuch wartet auf Owner-Freigabe. Der automatische native main-Lauf meldete zuvor JOB_TIMEOUT_RECONCILE_EXISTING_EFFECTS.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:c2cc8a5cf0b50eb4547ceccd7833316bf354576fec205d0d3e6322975ed794dc -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:2041c72e767a52813f9917ba522ac9cf06a2770652ebcbaba95a0245ecad09de -->
+
+Vollständiges EditMode auf der getrennten Kopie mit den fünf geänderten Code- und Datendateien und den kopierten Hof- und Gruft-Prefabs: 437 Tests, davon 381 bestanden, 7 fehlgeschlagen, 49 übersprungen. Die Kopie hat unvollständige Privatkunst (Intake zählt 234 statt mindestens 791 Assets). Drei Tests scheitern an einer Quelldatei, die nur im Haupteditor vorhanden ist. Zwei Kunsttests scheitern an Mesh beziehungsweise Material; auch dort fehlen in der Kopie zahlreiche Prefab-Referenzen, die Ursachen sind nicht abschließend geklärt. Der siebte ist PlayerDeviceTests: ResourceLandPresentation.cs enthält schon auf der unveränderten Basis Input-Aufrufe ohne den vom Test verlangten Alias. Das vollständige PlayMode wurde in derselben Kopie nach 1.200 s ohne Ergebnis beendet (TEST_TIMED_OUT). EditMode-NUnit SHA-256 5e0a1c4e73943e377f6d87a03fadbd242c24fda997a9b68b4f55cb56867f7115. Die privaten Prüfdateien unterscheiden sich vom Haupteditor; siehe gezielte Tests oben.
+
+Nachprüfung: Mit der im Haupteditor vorhandenen Schmiedequelle bestehen in der getrennten Kopie alle drei Schmiedetests. Brennerhof- und Rüstungstest bestehen im Haupteditor, wo ihre Asset-Referenzen vorhanden sind. Der Haupteditor zählt 2.731 private GameObject-Assets; die neuere Klassifikationsprüfung wurde dort nicht ausgeführt.
+
+## Wildwald-Eingabe · 6. Dezember 2026
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:8115754179a9c8c1d497096b19111dbdc78077dbc29eb29b79a8a661c849340a -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:59b35a6138a9e780d6ab1353a7d34d42e193fa02c9e3d1f2820e40c5d0fee86a -->
+
+ResourceLandPresentation umgeht auf der öffentlichen Basis und im älteren Haupteditor die vereinbarte PlayerDevice-Eingabeschnittstelle. Der neue Verhaltenstest WildwoodRoutePollReadsTheScriptedDevice fiel im Haupteditor vor der Reparatur, weil die simulierte J-Taste nicht gelesen wurde. Ein Alias pro Quellstand korrigiert den Pfad, ohne den älteren Editor durch die neuere Datei zu ersetzen. Nach Offline-Kompilierung und Reload bestanden PlayerDeviceTests im Haupteditor und in der getrennten öffentlichen Testkopie jeweils 3/3. Der Wildwald-Rundweg im Haupteditor bestand ebenfalls; dieser Teststand unterscheidet sich vom öffentlichen. Der Core-Lauf 27.006 wird wiederverwendet, da seine Quellen unverändert sind; Preflight 73, davon einer übersprungen. Neuro Director: testing enthielt sich; user_interface verwies allgemein auf Qualitätsepic 48. Kein vollständiger Spiel- oder Gerätetest für die Eingabekorrektur. Nach der Reparatur meldete die Konsole zunächst 0 Fehler und 22 Warnungen. Eine spätere Assetklassifikation im älteren Haupteditor scheiterte mit Unity VirtualArtifacts-Ladefehlern: Die Konsole meldete danach 45 Fehler, die Ursache ist ungeklärt. Ein gezielter Neuimport eines betroffenen Meshs und Prefabs stellte dessen Ladbarkeit nicht wieder her. Vorheriger und korrigierter Eingabestand liegen unter /srv/ashen-source/playerdevice-20261206; Totenhain-Sicherung unter /srv/ashen-source/backup-editor-totenhain-restored-20261206, 47 Dateien per Hash abgeglichen. Die Sicherungen sind auf demselben VPS und bilden nicht den gesamten Editor ab. DOCX-Fortschreibung wartet auf Owner-Freigabe.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:8565e4a0b6f80fd5e5882d3c087037d1954a93296e2715705f004b276377c63c -->
+
+## Hof-Kunstprüfung und MightyMap · 6. Dezember 2026
+
+Im Palisade-Haupteditor (Unity 6000.6.8f1, Git-Basis a029b0b2fe9a5f11ca2d2bd4a3f6b644f5b52fc6 mit lokalen Änderungen) bestanden erneut beide AschenwachtCourtArtTests: 2/2, kein Skip. Das Budget von 1.400.000 Dreiecken blieb unverändert. Testdatei und OssuaryAuthoring.cs sind bytegleich mit dem öffentlichen Stand; das private Hof-Prefab hat denselben Hash wie beim vorherigen grünen Lauf. Der Befund der archivierten Testkopie bleibt separat; der vollständige PR-Checkout wurde nicht nativ getestet.
+
+Ein verbleibender Unity-Konsolenfehler betrifft MightyMapCam.prefab unter Assets/MightyDevOps/Resources. Die vorhandene Datei ist unter ihrer ursprünglichen GUID nicht ladbar. Ein forcierter Neuimport und eine erneute Registrierung mit unveränderter GUID behoben dies nicht. Eine temporäre identische Kopie mit neuer GUID war ladbar. Auch ein vorübergehend angehängter Zeilenumbruch half nicht; beide Originaldateien sind bytegleich zurückgesetzt, die Probe entfernt. Die Ursache ist offen; der Editor wurde nicht neu gestartet. Die Unity-Konsole meldete nach den Prüfungen 2 Fehler und 4 Warnungen.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:e919c91cfbbef68c69da7fdef3041f616ef2b6cd6e098fe9fd9222b3e62d1573 -->
+
+## Serach Vey: erstes Gespräch im Glockenhof
+
+[Issue #7](https://github.com/OuroborosCollective/Nocode-gitrepo-Studio/issues/7) ergänzt den früheren privaten Serach-Vorläufer im öffentlichen Quellstand über `1094239218c56cfe4f18eb9a88bae207bc89a96f`. Die vorhandene Figur steht an ihrem bisherigen Platz (1490 / 57020 mm) mit einem Grabstein. Ein Material-Override färbt die private Laterne dunkelrot, ohne die Quelldateien zu ändern. Ohne privates Prefab zeichnet der Runtime-Adapter die verhüllte Figur mit gekrümmtem Stab und roter Flamme als Ersatz.
+
+Serach nutzt den vorhandenen Ring „Sprechen“ und dessen Gesprächskamera und HUD. Die Zeilen des Issues erscheinen in der vorgesehenen Reihenfolge; Schweigen und Misstrauen sind eigene Antwortwege. Das Gespräch ist freiwillig und wiederholbar und schreibt keinen Questfortschritt oder Spielstand. Die Mechanik des Hofs und der Dorfpassage bleibt unverändert. Die spätere Quest ist #8. Die Neuro-Fachbereiche Weltgestaltung, UI und Testing enthielten sich ohne Issue-Eingaben.
+
+CoreVerification mit .NET 8.0.428: 27.422 Assertions; Preflight: 72 bestanden, 1 übersprungen. Unity 6000.6.8f1 im isolierten VPS-Projekt mit den privaten Abhängigkeiten des Hofes: Serach, Hofweg und Mara 3/3 grün (NUnit-SHA-256 `c915d062d97551692c9be77eab55db725e41db743f20ccba8a4fab755c126c15`). Der erweiterte Serach-Test mit der Prüfung von privatem Modell und roter Emission bestand erneut 1/1 (`65ea3abe61a5a32ecca1e2c31d33ae4068b18aa9e6378dec018acd236a962114`). Kein Eingriff in den laufenden Palisade-Haupteditor; er führt den älteren Vorläufer. Keine privaten Assets im PR.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:8bcd7d849ef9909caa2c9abe5d66b5dd5a6e49db243875c90545271e160db554 -->
+
+## Serach: Dialogquelle und fortdauernde Erstbegegnung (#6, Zwischenstand)
+
+Der Owner hat den Entwurf ASCHENWACHT bereitgestellt. Die Erstbegegnung verwendet nun seine Zeilen für Schweigen, die Identitätsfrage und die Frage nach der Krypta. Im Unterschied zum oben beschriebenen Stand von #7 erzeugt die erste ausdrücklich gewählte Antwort eine neutrale, einmalige Erinnerung im bestehenden NPC-Archiv. Ein bloß geöffnetes oder abgebrochenes Gespräch speichert nichts; weitere Textseiten halten die Simulation an. Questfortschritt oder Vertrauenswerte werden dadurch nicht vergeben.
+
+CoreVerification bestand mit 27.434 Assertions; der historische Altformat-Test blieb unverändert. Unity 6000.6.8f1 bestand im isolierten VPS-Projekt Serach, Hofweg und Mara (3/3, keine Skips, XML SHA-256 `d33bb607d684df0ed1f21a2c6bcf29e2247c8ef00e80a3ddf5e8bba6347cada8`). Ein vorheriger gezielter Test zeigte, dass ein schneller zweiter Klick eine wartende Antwort verwerfen konnte; der grüne Lauf prüft die Korrektur. 73 Preflight-Fälle liefen, einer wurde mangels privater Fixture übersprungen. Die privaten Assets und isolierten PlayerPrefs wurden nicht veröffentlicht.
+
+Die komplette Quest #6 ist offen: Der Vorhof lässt sich nach dem Übergang ins Dorf derzeit nicht erneut betreten. Ein zugänglicher Rückweg ist notwendig, damit die im vorhandenen Hof vorgesehenen Questorte und Serach später erreichbar bleiben. Die Schwellen und konkreten Folgen der Abschlüsse, die späteren Flammenentscheidungen, Handel, vollständige Lore und Stimme sind weiterhin offen. Der Owner hat vorläufig nicht ausgeschriebene Namen und eine Grabinschrift vorgegeben; der genaue Bezug seines genannten Kindergartens zur vorhandenen Chorkapelle ist angefragt. Der aktuelle Haupteditor ist älter und lokal abweichend und enthält diesen Zwischenstand noch nicht. Neuro Director: Weltgestaltung, Persistenz und Testing enthielten sich ohne Issue-Eingaben; die Quellrevision des Snapshots wurde nicht verifiziert. Das DOCX bleibt bis zur gesonderten Ownerfreigabe unverändert.
+
+## Schmuckbeute mit reproduzierbaren Affixen
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+Director-Routing: Asset Pipeline, Economy & Loot und Save & Persistence. Der aktualisierte Unity-Cloud-Katalog enthielt 13 Schmuck-Prefabs. Der vorhandene Director stellte 12 URP-Varianten des Accessoire-Pakets bereit. Der native WorldForge-Import prüfte Quellen, GUIDs und Pfade; Unity konnte alle zwölf Modelle mit Meshes und URP-Materialien laden. Das Seilamulett aus Oni Valley blieb am Director-Gate `UNSUPPORTED_CLOUD_SOURCE_FORMAT:.shadergraph` hängen; es ist nicht im v1-Pool. Private Paketinhalte bleiben auf dem Editor-Host.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:85aab8d51b5ccb603f73f025636c9c4164ff1b0b240818ceb1b534ebe1a0b837 -->
+
+Ein unabhängiger Wurf pro gutgeschriebenem Sieg gibt Schmuck direkt in die Tasche. Der Seed des Kampforts und die fortlaufende Abschlussnummer bestimmen Wurf, Modell, Affix und Wert. Alte Waffenbelege bleiben unverändert; der neue Save-Abschnitt bleibt aus alten Ständen ohne Schmuck heraus. Ring und Halsplatz sind unabhängig. Der Pool aktiviert sich beim Laufzeitstart, wenn die zwölf Assets als Unity Resources verfügbar sind. CoreVerification: 27.410 Assertions; Preflight: 73 ausgeführt, einer übersprungen (fehlendes privates Fixture). Kein vollständiger PlayMode-Lauf.
+
+Fortsetzung: Die opt-in Aktivierung ging beim Wechsel in ein neu geladenes Gebiet verloren. Der neue Test mit echtem Kryptenkampf und Übergang fiel zunächst; die Korrektur übernimmt die vorhandene Aktivierung bei allen zehn Übergängen auf der öffentlichen Basis und allen acht im älteren Haupteditor, ohne sie im Spielstand zu speichern. CoreVerification: 27.416 Assertions; Preflight: 73 Fälle, einer wegen fehlendem privaten Fixture übersprungen. Der Haupteditor (Palisade `a029b0b` plus vorhandene Änderungen) kompilierte die portierten Änderungen; ein synthetischer Test direkt in Unity bestand Kryptenkampf, Übergang, Schmuckwurf und Save-Roundtrip. Die ursprünglichen sieben Dateien liegen in `jewelry-f62dda4a/travel-continuation/original`. Director-Beratung combat, persistence und testing enthielt sich ohne vorgelegte Issues; die Snapshot-Revision ist nicht unabhängig verifiziert.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:fa67c455c94ccda41a5c394c81873837c93e432e5bfd1831018a227de0e7c0d6 -->
+
+Die direkte Inventarvergabe wurde nach einem Begleitersieg nicht sofort gespeichert: Der neue native PlayMode-Test fand Schmuck im Inventar, aber keinen im unmittelbar gelesenen Spielstand. Die Runtime speichert nun neu erhaltenen Schmuck am Ende des Kampftakts, sofern nicht bereits ein anderer Speicheraufruf in diesem Takt erfolgte; ein erfolgreicher Save aktualisiert den Vergleichsstand. Der unveränderte PlayMode-Test bestand danach 1/1 im Haupteditor. Die ältere Palisade-Runtime wurde getrennt gepatcht und mit Unity SDK 8.0.318 offline kompiliert; das Original liegt unter `jewelry-f62dda4a/travel-continuation/ArenaRuntime.original.cs`. <!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:687ce2ea37721995812f08f6165f7994f30c50fc21717863e7c7a5ee0b9903e6 -->
+
+Nach beiden Tests wurden die vier gesicherten Entry-PlayerPrefs bytegleich zurückgelesen.
+
+<!-- /coderabbit-ai-generated:v1 --> <!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:4a80a8e53601714ab703d71dae21ed356a00f1dd0fa9ecf0583d7c486f5a25d8 -->
+
+Ein vollständiger Spieldurchlauf steht aus. Das ausgeschlossene Seilamulett bleibt außerhalb des Pools.
+
+Weitere Prüfung im Palisade-Haupteditor (Unity 6000.6.8f1, `a029b0b` mit bestehenden Portierungen): Der gezielte PlayMode-Test `JewelryInventoryEquipsBothSlotsAndPersistsThem` bestand 1/1. Ein synthetischer Charakter wählte Ring und Halskette im echten Inventarmenü aus, las die jeweiligen Bonuswerte und legte beide zugleich an. Beide Fundstücke und ihre Werte wurden aus dem gespeicherten Charakter zurückgelesen. Test-Assembly SHA-256 `d3da9f24e6109c4b93f5f2b130ccbb0143eac9d0802fa75f620a92338f36ee0e`. Produktionscode unverändert; Preflight 73 Fälle, 1 privates Fixture übersprungen.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+
+<!-- /coderabbit-ai-generated:v1 -->
