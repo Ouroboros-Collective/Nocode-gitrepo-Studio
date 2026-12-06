@@ -1012,7 +1012,21 @@ Im Palisade-Haupteditor (Unity 6000.6.8f1, Git-Basis a029b0b2fe9a5f11ca2d2bd4a3f
 
 Ein verbleibender Unity-Konsolenfehler betrifft MightyMapCam.prefab unter Assets/MightyDevOps/Resources. Die vorhandene Datei ist unter ihrer ursprünglichen GUID nicht ladbar. Ein forcierter Neuimport und eine erneute Registrierung mit unveränderter GUID behoben dies nicht. Eine temporäre identische Kopie mit neuer GUID war ladbar. Auch ein vorübergehend angehängter Zeilenumbruch half nicht; beide Originaldateien sind bytegleich zurückgesetzt, die Probe entfernt. Die Ursache ist offen; der Editor wurde nicht neu gestartet. Die Unity-Konsole meldete nach den Prüfungen 2 Fehler und 4 Warnungen.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:e919c91cfbbef68c69da7fdef3041f616ef2b6cd6e098fe9fd9222b3e62d1573 -->
+
+## Serach Vey: erstes Gespräch im Glockenhof
+
+[Issue #7](https://github.com/OuroborosCollective/Nocode-gitrepo-Studio/issues/7) ergänzt den früheren privaten Serach-Vorläufer im öffentlichen Quellstand über `1094239218c56cfe4f18eb9a88bae207bc89a96f`. Die vorhandene Figur steht an ihrem bisherigen Platz (1490 / 57020 mm) mit einem Grabstein. Ein Material-Override färbt die private Laterne dunkelrot, ohne die Quelldateien zu ändern. Ohne privates Prefab zeichnet der Runtime-Adapter die verhüllte Figur mit gekrümmtem Stab und roter Flamme als Ersatz.
+
+Serach nutzt den vorhandenen Ring „Sprechen“ und dessen Gesprächskamera und HUD. Die Zeilen des Issues erscheinen in der vorgesehenen Reihenfolge; Schweigen und Misstrauen sind eigene Antwortwege. Das Gespräch ist freiwillig und wiederholbar und schreibt keinen Questfortschritt oder Spielstand. Die Mechanik des Hofs und der Dorfpassage bleibt unverändert. Die spätere Quest ist #8. Die Neuro-Fachbereiche Weltgestaltung, UI und Testing enthielten sich ohne Issue-Eingaben.
+
+CoreVerification mit .NET 8.0.428: 27.422 Assertions; Preflight: 72 bestanden, 1 übersprungen. Unity 6000.6.8f1 im isolierten VPS-Projekt mit den privaten Abhängigkeiten des Hofes: Serach, Hofweg und Mara 3/3 grün (NUnit-SHA-256 `c915d062d97551692c9be77eab55db725e41db743f20ccba8a4fab755c126c15`). Der erweiterte Serach-Test mit der Prüfung von privatem Modell und roter Emission bestand erneut 1/1 (`65ea3abe61a5a32ecca1e2c31d33ae4068b18aa9e6378dec018acd236a962114`). Kein Eingriff in den laufenden Palisade-Haupteditor; er führt den älteren Vorläufer. Keine privaten Assets im PR.
+
 ## Schmuckbeute mit reproduzierbaren Affixen
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 

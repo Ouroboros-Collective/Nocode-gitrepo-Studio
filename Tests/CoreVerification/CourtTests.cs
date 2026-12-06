@@ -26,6 +26,8 @@ internal static class CourtTests
             "court-wanderer-steps-out-of-the-crypt-portal");
         check(court.Progression.Items.Count == 3 && court.Progression.LifetimeKills == 3, "court-keeps-loot-xp-and-kills");
         check(court.TryTraversePassage() == null && court.TryEnterCourt() == null, "court-no-shortcut-from-the-portal");
+        check(!court.CanSpeakToSerach && !court.TryAnswerSerach(SerachLine.Greeting, SerachAnswer.Ask, out _),
+            "serach-outside-reach-at-crypt-portal");
 
         // Save and load in the court: a token of its own, read back exactly; older entry tokens stay as they were.
         string save = court.Progression.SaveString();
@@ -63,11 +65,27 @@ internal static class CourtTests
             all.CourtTraces == CourtLore.AllTraces, "court-all-traces-survive-the-save");
         check(court.ChapterName.EndsWith("Der Glockenhof"), "court-bell-court-named-in-the-north");
 
+        check(WalkTo(court, 1000, 55500, 400) && court.CanSpeakToSerach, "serach-reachable-on-foot-beside-pilgrim-path");
+        string beforeSerach = court.Progression.SaveString();
+        ulong beforeSerachHash = court.ComputeWorldHash();
+        check(court.TryAnswerSerach(SerachLine.Greeting, SerachAnswer.Ask, out var flame) && flame == SerachLine.Flame &&
+            court.TryAnswerSerach(flame, SerachAnswer.Deny, out var final) && final == SerachLine.NotYet,
+            "serach-primary-dialogue-branches-in-order");
+        check(court.TryAnswerSerach(SerachLine.Greeting, SerachAnswer.Silence, out var silence) && silence == SerachLine.Silence &&
+            court.TryAnswerSerach(SerachLine.Greeting, SerachAnswer.Distrust, out var distrust) && distrust == SerachLine.Distrust,
+            "serach-silence-and-distrust-are-distinct");
+        check(!court.TryAnswerSerach(SerachLine.Greeting, SerachAnswer.Deny, out _) &&
+            !court.TryAnswerSerach(silence, SerachAnswer.Ask, out _) &&
+            court.Progression.SaveString() == beforeSerach && court.ComputeWorldHash() == beforeSerachHash,
+            "serach-no-skipped-pages-or-checkpoint-changes");
+
         // The bell tower's door: the pilgrim path leads on to the village, and only there.
         check(WalkTo(court, CourtLayout.ExitXmm, CourtLayout.ExitZmm, 400, 1500) && court.AtWorldPassage, "court-bell-tower-door-reachable");
         var village = court.TryTraversePassage();
         check(village != null && village.IsVillage && village.Progression.EntryAct == 2 && !village.Progression.InCourt && village.Progression.CourtTraces == 0,
             "court-tower-door-leads-to-the-village");
+        check(!village.CanSpeakToSerach && !village.TryAnswerSerach(SerachLine.Flame, SerachAnswer.Deny, out _),
+            "serach-stale-answer-rejected-after-village-transition");
         check(village.PlayerZmm == -23000 && village.Npcs.Count == 3 && village.TryTraversePassage() == null, "court-village-arrival-unchanged");
         check(CharacterProgression.TryLoad(village.Progression.SaveString(), out var settled) && settled.EntryAct == 2 && !settled.InCourt &&
             village.Progression.SaveString().Contains("|1,2"), "court-village-save-keeps-the-old-token");
