@@ -1,20 +1,122 @@
-node_modules/
-build/
-dist/
-coverage/
-.DS_Store
-*.log
-.env*
+# Unity artifacts
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+*.csproj
+*.sln
+*.user
+*.tmp
+*.apk
+*.aab
+*.keystore
+*.jks
+# Exception: standalone .NET test project is source-controlled
+!Tests/**/*.csproj
+!Tools/Director/KnowledgeGraph/KnowledgeGraph.csproj
+# Secrets
+.env
+.env.*
 !.env.example
-android/app/src/main/assets/public/
-android/app/build/
+*.p12
+*.pfx
+.DS_Store
+# Private Asset Store packages, cache and entitlement metadata
+*.unitypackage
+private-asset-catalog.json
+asset-intake-receipts/
+.asset-store-cache/
+# Account-owned models stay private and are never redistributed through this public repo
+/Assets/Resources/ARE/Visuals/*
+!/Assets/Resources/ARE/Visuals/README.md
+!/Assets/Resources/ARE/Visuals/README.md.meta
+# Private Kingdom source stays outside public Git. Only the directory anchor is public.
+/Assets/PrivateArt/*
+!/Assets/PrivateArt/README.md
+!/Assets/PrivateArt/README.md.meta
+# Dependencies of privately staged models; never part of the public source tree.
+/Assets/PrivateVendor/
+/Assets/PrivateVendor.meta
+# Private Asset Store UI kit sprites/fonts (e.g. Stone UI) stay outside public Git
+/Assets/Resources/ARE/UI/*
+!/Assets/Resources/ARE/UI/README.md
+!/Assets/Resources/ARE/UI/README.md.meta
+# Python verification caches
+__pycache__/
+*.pyc
+/Tools/spec-workflow-catalog.json
+/Tools/engineering-skill-catalog.json
+# Standalone .NET verification outputs
+Tests/**/bin/
+Tests/**/obj/
+Tools/Director/KnowledgeGraph/bin/
+Tools/Director/KnowledgeGraph/obj/
+.sdlc/tooling/node_modules/
+.sdlc/*.lock
+.sdlc/*.tmp
+.sdlc/local.yaml
 
-# Keystores
-*.keystoremarketing-output/
-marketing-output/
+# Purchased BoZo character pack and its tool settings stay private (never redistributed through this public repo)
+/Assets/BoZo_StylizedModularCharacters/
+/Assets/BoZo_StylizedModularCharacters.meta
+/Assets/CharacterToolSettings.asset*
+# Private scripting defines of a workspace (for example ARE_BOZO_CHARACTERS where the pack is installed)
+/Assets/csc.rsp*
+# Purchased dark fantasy dungeon pack stays private (never redistributed through this public repo)
+/Assets/Stylized Dark Fantasy Asset/
+/Assets/Stylized Dark Fantasy Asset.meta
 
-# React Native build
-sovereign-studio-rn/dist/
-sovereign-studio-rn/android/
-sovereign-studio-rn/ios/
+# Private EntryHero animation bank and generated Unity metadata
+/Assets/Resources/ARE/Hcap/
+/Assets/Resources/ARE/Hcap.meta
+/Assets/PrivateArt/HcapAuthoring/
+/Assets/PrivateArt/HcapAuthoring.meta
 
+# Studio-only armory materials, inventory renders and installed-catalog markers.
+/Assets/AshenCrypt/GlutArmory/
+/Assets/AshenCrypt/GlutArmory.meta
+/Assets/AshenCrypt/SchwarzArmory/
+/Assets/AshenCrypt/SchwarzArmory.meta
+/Assets/Resources/ARE/GlutIcons/
+/Assets/Resources/ARE/GlutIcons.meta
+/Assets/Resources/ARE/SchwarzIcons/
+/Assets/Resources/ARE/SchwarzIcons.meta
+/Assets/Resources/ARE/GearBanks/
+/Assets/Resources/ARE/GearBanks.meta
+
+# Owner-provisioned Wildwood art and terrain samples
+/Assets/Resources/ARE/ResourceLand/
+/Assets/Resources/ARE/ResourceLand.meta
+
+# Purchased Store packs in the private main editor; never redistributed through this public repo
+/Assets/3D Stylized Goblin(animations+)/
+/Assets/3D Stylized Goblin(animations+).meta
+/Assets/3DForge/
+/Assets/3DForge.meta
+/Assets/InterierDFProMLG67MrBeast/
+/Assets/InterierDFProMLG67MrBeast.meta
+/Assets/Projects/Dark Fantasy Stylized Props (Hellbound-1)/
+/Assets/Projects/Dark Fantasy Stylized Props (Hellbound-1).meta
+/Assets/RunemarkStudio/
+/Assets/RunemarkStudio.meta
+/Assets/Safesim_Assets/
+/Assets/Safesim_Assets.meta
+/Assets/Scary_Evil/
+/Assets/Scary_Evil.meta
+/Assets/SimpleAssets/
+/Assets/SimpleAssets.meta
+# Private Brennerhof pack (BrennerhofBuilder reads it from here)
+/Assets/Aschenwacht_Brennerhof/
+/Assets/Aschenwacht_Brennerhof.meta
+
+# Local editor leftovers: interrupted test scenes, scene recovery, a stray UDS store copy, tool temp
+/Assets/InitTestScene*.unity
+/Assets/InitTestScene*.unity.meta
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+/DataStore/
+/.utmp/

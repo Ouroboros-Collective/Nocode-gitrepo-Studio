@@ -1,0 +1,610 @@
+using System;
+using System.Collections;
+using System.IO;
+using AreArpg.Core;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.Rendering.Universal;
+
+namespace AreArpg.UnityClient
+{
+    public sealed partial class ArenaRuntime
+    {
+        private const string ResourceLandScenePath = "Assets/PrivateArt/Ressourcenland/Ressourcenland_Wildwood.unity";
+        private static readonly Vector3 ResourceLandOffset = new Vector3(2048f, 0f, 2048f);
+        private const string ResourceLandLayout = "ARE/ResourceLand/Wildwood";
+
+        private ResourceLandExpedition _resourceLand;
+        private Scene _resourceScene, _resourceDepartureScene;
+        private Vector3 _resourceDeparturePosition;
+        private Quaternion _resourceDepartureRotation;
+        private bool _resourceRequested, _resourceBusy, _resourceSunWasEnabled, _resourceHudWasEnabled;
+        private bool _resourceOwnerDestroyed;
+        private float _resourceAccumulator, _resourceFarPlane;
+        // The route in memory is always current. It is written to storage at fixed points, never while walking:
+        // writing PlayerPrefs stalls a frame, and ten writes a second made the walk stutter.
+        private bool _resourceUnsaved;
+        // Where the hero stood one tick ago, so the picture can glide between two ticks instead of jumping.
+        private long _resourcePreviousXmm, _resourcePreviousZmm, _resourcePreviousYmm;
+        private Transform _resourceSign, _mansionEntrance, _mansionCandle, _mansionLanternkeeper;
+        private bool? _mansionRequest;
+        private bool _mansionCandleRequested, _mansionTravelerRequested, _mansionGuestBookRequested;
+        private Transform _mansionTraveler, _mansionBowl, _mansionGuestBook;
+        // The acquired mansion's boards are a separate mesh above the Wildwood DEM. Its own floor colliders define the visible feet.
+        private BoxCollider[] _mansionBoards = Array.Empty<BoxCollider>();
+        private readonly ArenaHudTouchCapture _resourceTouch = new ArenaHudTouchCapture();
+
+        private bool ResourceLandAvailable => _entryProfile &&
+            SceneUtility.GetBuildIndexByScenePath(ResourceLandScenePath) >= 0;
+
+        private void RefreshResourceLandGate()
+        {
+            if (_resourceSign != null) Destroy(_resourceSign.gameObject);
+            _resourceSign = null;
+            if (!ResourceLandAvailable || _game.Progression.EntryAct != 2 || _game.InsidePlace != VillagePlace.None) return;
+            Vector3 position = new Vector3(ResourceLandExpedition.EntranceXmm * .001f, 1.65f,
+                ResourceLandExpedition.EntranceZmm * .001f);
+            var marker = new GameObject("ARE Ressourcenland · Wegweiser");
+            marker.transform.position = position;
+            var text = marker.AddComponent<TextMesh>();
+            text.text = "Ressourcenland";
+            text.color = new Color(1f, .82f, .55f);
+            text.anchor = TextAnchor.MiddleCenter;
+            text.characterSize = .26f;
+            text.fontSize = 34;
+            marker.transform.rotation = Quaternion.Euler(0, 180, 0);
+            _resourceSign = marker.transform;
+        }
+
+        private void ResumeResourceLand()
+        {
+            if (_storageFault || !_game.Progression.ResourceLandRoute.HasValue) return;
+            if (ResourceLandAvailable) _resourceRequested = true;
+            else FailResourceLand("Der gespeicherte Wildwood-Weg ist nicht verfügbar.");
+        }
+
+        private void FailResourceLand(string message)
+        {
+            _resourceBusy = false;
+            _message = message;
+            // Keep a saved excursion intact if its required layout or destination cannot be loaded.
+            if (_game.Progression.ResourceLandRoute.HasValue) _storageFault = true;
+        }
+
+        private bool QueueResourceLand()
+        {
+            if (_resourceBusy || _resourceRequested || _mansionRequest.HasValue || _mansionCandleRequested ||
+                _mansionTravelerRequested || _mansionGuestBookRequested || _storageFault) return false;
+            if (_resourceLand == null && (!ResourceLandAvailable || !ImguiLayerVisible ||
+                _villageBoardOpen || _sitePanelOpen || _orselPanelOpen ||
+                !ResourceLandExpedition.CanDepart(_game))) return false;
+            if (_resourceLand != null)
+            {
+                if (_mansionEntrance != null && _resourceLand.AtMansionApproach)
+                {
+                    _mansionRequest = !_resourceLand.InMansion;
+                    return true;
+                }
+                if (!_resourceLand.AtReturn || _resourceLand.InMansion || !_resourceDepartureScene.IsValid() ||
+                    !_resourceDepartureScene.isLoaded) return false;
+            }
+            _resourceRequested = true;
+            return true;
+        }
+
+        private bool CanTalkToMansionLanternkeeper => _mansionLanternkeeper != null &&
+            _resourceLand?.CanReceiveMansionCandle == true;
+
+        private bool CanSetMansionCandle => _mansionCandle != null && _resourceLand?.CanPlaceMansionCandle == true;
+        private bool ShowMansionHandover => _mansionLanternkeeper != null && _resourceLand != null &&
+            !_resourceLand.InMansion && _resourceLand.AtMansionApproach &&
+            _game.Progression.MansionCandleReceived && !_game.Progression.MansionCandlePlaced;
+
+        private bool QueueMansionCandle()
+        {
+            if (_resourceBusy || _resourceRequested || _storageFault || _mansionCandleRequested ||
+                _mansionTravelerRequested || _mansionGuestBookRequested || _mansionRequest.HasValue ||
+                !(CanTalkToMansionLanternkeeper || CanSetMansionCandle)) return false;
+            _mansionCandleRequested = true;
+            return true;
+        }
+
+        private bool CanTalkToMansionTraveler => _mansionTraveler != null && _mansionBowl != null &&
+            _resourceLand?.CanHearMansionTraveler == true;
+
+        private bool CanPickUpMansionBowl => _mansionBowl != null && _resourceLand?.CanTakeMansionBowl == true;
+
+        // Elin's line stays readable while the bowl can still be taken, even if the accepted step carried the hero on.
+        private bool ShowMansionTraveler => _mansionTraveler != null && _game.Progression.MansionTravelerHeard &&
+            (_resourceLand?.AtMansionTraveler == true || CanPickUpMansionBowl);
+
+        private bool QueueMansionTraveler()
+        {
+            if (_resourceBusy || _resourceRequested || _storageFault || _mansionCandleRequested ||
+                _mansionTravelerRequested || _mansionGuestBookRequested || _mansionRequest.HasValue ||
+                !(CanTalkToMansionTraveler || CanPickUpMansionBowl)) return false;
+            _mansionTravelerRequested = true;
+            return true;
+        }
+
+        private bool CanInspectMansionGuestBook => _mansionGuestBook != null &&
+            _resourceLand?.CanInspectMansionGuestBook == true;
+
+        private bool ShowMansionGuestBookClue => _mansionGuestBook != null &&
+            _resourceLand?.AtMansionGuestBook == true && _game.Progression.MansionGuestBookMatched;
+
+        private bool QueueMansionGuestBook()
+        {
+            if (_resourceBusy || _resourceRequested || _storageFault || _mansionRequest.HasValue ||
+                _mansionCandleRequested || _mansionTravelerRequested || _mansionGuestBookRequested ||
+                !CanInspectMansionGuestBook) return false;
+            _mansionGuestBookRequested = true;
+            return true;
+        }
+
+        private bool PollResourceLand()
+        {
+            if (WaitForWildwoodScene()) return true;
+            if (Input.GetKeyDown(KeyCode.J)) QueueResourceLand();
+            if (Input.GetKeyDown(KeyCode.E) && !QueueMansionCandle() && !QueueMansionTraveler())
+                QueueMansionGuestBook();
+            if (_resourceRequested && !_resourceBusy)
+            {
+                _resourceRequested = false;
+                if (_resourceLand != null) { _resourceBusy = true; StartCoroutine(ReturnFromResourceLand()); }
+                else if (_game.Progression.ResourceLandRoute.HasValue || ResourceLandExpedition.CanDepart(_game))
+                { _resourceBusy = true; StartCoroutine(EnterResourceLand()); }
+                return true;
+            }
+            if (_resourceBusy) return true;
+            if (_resourceLand == null) return false;
+            if (Input.GetKeyDown(KeyCode.Space)) QueueWildwoodStrike();
+            if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift)) QueueWildwoodDodge();
+
+            long x = 0, z = 0;
+            if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) x -= 10000;
+            if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) x += 10000;
+            if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) z += 10000;
+            if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) z -= 10000;
+            var layout = CurrentHudLayout();
+            // The camera keeps its village controls on the long route: wheel zoom, right-drag orbit, touch orbit and pinch.
+            if (!Application.isMobilePlatform)
+            {
+                HandleResourceLandZoom(layout, Input.mousePosition, Input.mouseScrollDelta.y);
+                HandleResourceLandOrbit(layout, Input.mousePosition, Input.GetMouseButtonDown(1), Input.GetMouseButton(1));
+            }
+            else _orbitMouseHeld = false;
+            if (_cameraRig != null) _cameraRig.BeginTouchFrame();
+            bool fingerPresent = false;
+            for (int i = 0; i < Input.touchCount; i++)
+            {
+                var touch = Input.GetTouch(i);
+                bool insideSafeArea = layout.IsWithinSafeArea(touch.position);
+                Vector2 point = layout.ToGuiTouch(touch.position);
+                if (insideSafeArea) TryWildwoodTouch(layout, point, touch.phase);
+                // The rig sees every finger; one that starts on a panel of the expedition does not start a gesture.
+                if (_cameraRig != null)
+                    _cameraRig.ObserveTouch(touch.fingerId, touch.phase, point, insideSafeArea && !ResourceLandControlsAt(layout, point, true));
+                var control = insideSafeArea && layout.MoveRect.Contains(point)
+                    ? ArenaHudControl.Move : ArenaHudControl.None;
+                if (!_resourceTouch.TryMove(touch.fingerId, touch.phase, point, layout, control, out Vector2 direction)) continue;
+                fingerPresent = true;
+                x = (long)(direction.x * 10000f);
+                z = (long)(direction.y * 10000f);
+            }
+            if (_resourceTouch.IsCaptured && !fingerPresent) _resourceTouch.Reset();
+            if (_cameraRig != null) _cameraRig.EndTouchFrame();
+            if (_scriptedMove.HasValue) { x = _scriptedMove.Value.x; z = _scriptedMove.Value.z; }
+            else CameraRelativeMove(ref x, ref z);
+            _resourceAccumulator += Mathf.Min(Time.deltaTime, .25f);
+            for (int i = 0; i < CatchUpLimit && _resourceAccumulator >= TickSeconds; i++)
+            {
+                _resourceAccumulator -= TickSeconds;
+                StepResourceLand(x, z);
+                if (_storageFault) break;
+            }
+            // The hero has come to rest: the first quiet frame writes the stretch he just walked.
+            // An engaged guard keeps the fight in memory; its fixed points (spotting, hits, rewards) save at once.
+            if (_resourceUnsaved && x == 0 && z == 0 && _resourceLand.ActiveEncounterIndex < 0 && !_storageFault) SaveCharacter();
+            ShowResourceLandHero();
+            RefreshWorldSky();
+            FollowHeroLight();
+            // The step of the last tick, not of this frame: the walk cycle holds between two ticks.
+            AnimateActor(_hero, _resourceLand.Xmm - _resourcePreviousXmm, _resourceLand.Zmm - _resourcePreviousZmm);
+            return true;
+        }
+
+        /// <summary>The expedition draws its own three panels; the move pad exists for fingers only.</summary>
+        private static bool ResourceLandPanelAt(ArenaHudLayout layout, Vector2 point, bool touch)
+        {
+            return layout.StatusPanelRect.Contains(point) || layout.ContextActionRect.Contains(point) ||
+                (touch && layout.MoveRect.Contains(point));
+        }
+
+        private bool ResourceLandControlsAt(ArenaHudLayout layout, Vector2 point, bool touch)
+        {
+            return ResourceLandPanelAt(layout, point, touch) || WildwoodControlAt(layout, point) ||
+                ((CanTalkToMansionLanternkeeper || ShowMansionHandover || ShowMansionTraveler ||
+                    ShowMansionGuestBookClue) && MansionTalkRect(layout).Contains(point));
+        }
+
+        private void HandleResourceLandZoom(ArenaHudLayout layout, Vector2 screenPosition, float steps)
+        {
+            if (_cameraRig == null || steps == 0f || !layout.IsWithinSafeArea(screenPosition) ||
+                ResourceLandControlsAt(layout, layout.ToGuiTouch(screenPosition), false)) return;
+            _cameraRig.ZoomSteps(steps);
+        }
+
+        /// <summary>Right-drag orbit as in the village; a drag that starts on a panel turns nothing.</summary>
+        private void HandleResourceLandOrbit(ArenaHudLayout layout, Vector2 screenPosition, bool pressed, bool held)
+        {
+            if (!held || _cameraRig == null) { _orbitMouseHeld = false; return; }
+            Vector2 point = layout.ToGuiTouch(screenPosition);
+            if (pressed)
+            {
+                _orbitMouseHeld = layout.IsWithinSafeArea(screenPosition) && !ResourceLandControlsAt(layout, point, false);
+                _orbitMouse = point;
+                return;
+            }
+            if (!_orbitMouseHeld) return;
+            _cameraRig.Orbit(point - _orbitMouse);
+            _orbitMouse = point;
+        }
+
+        private void StepResourceLand(long x, long z)
+        {
+            // One sky tick per live fixed step; never while another scene owns the frame, and nothing else ticks then either.
+            if (!LiveWildwoodScene) return;
+            _resourceLand.AdvanceSkyTick();
+            bool phaseChanged = false;
+            _resourcePreviousXmm = _resourceLand.Xmm; _resourcePreviousZmm = _resourceLand.Zmm; _resourcePreviousYmm = _resourceLand.Ymm;
+            if (_mansionRequest.HasValue)
+            {
+                bool enter = _mansionRequest.Value;
+                _mansionRequest = null;
+                if (_mansionEntrance != null) phaseChanged = _resourceLand.TrySetMansion(enter);
+            }
+            if (_mansionCandleRequested)
+            {
+                _mansionCandleRequested = false;
+                if (_mansionCandle != null && _resourceLand.TryPlaceMansionCandle())
+                {
+                    _mansionCandle.gameObject.SetActive(true);
+                    phaseChanged = true;
+                }
+                else if (_mansionLanternkeeper != null && _resourceLand.TryReceiveMansionCandle())
+                {
+                    phaseChanged = true;
+                }
+            }
+            if (_mansionTravelerRequested)
+            {
+                _mansionTravelerRequested = false;
+                if (CanTalkToMansionTraveler && _resourceLand.TryHearMansionTraveler())
+                    phaseChanged = true;
+                else if (CanPickUpMansionBowl && _resourceLand.TryTakeMansionBowl())
+                {
+                    _mansionBowl.gameObject.SetActive(false);
+                    phaseChanged = true;
+                }
+            }
+            if (_mansionGuestBookRequested)
+            {
+                _mansionGuestBookRequested = false;
+                if (_mansionGuestBook != null) phaseChanged |= _resourceLand.TryInspectMansionGuestBook();
+            }
+            bool moved = _resourceLand.MoveEncounterPlayer(x, z, _game.Progression.MoveSpeedBp, _wildwoodDodge);
+            phaseChanged |= AdvanceWildwoodCombat(x, z);
+            moved |= _resourceLand.Xmm != _resourcePreviousXmm || _resourceLand.Zmm != _resourcePreviousZmm;
+            // Entering or leaving the forecourt is a fixed point and is written at once. A step only marks the
+            // route as unsaved; it is written when the hero rests, when the app pauses or quits, and on the way home.
+            if (phaseChanged) SaveCharacter();
+            else if (moved) _resourceUnsaved = true;
+        }
+
+        private IEnumerator EnterResourceLand()
+        {
+            bool resuming = _game.Progression.ResourceLandRoute.HasValue;
+            var data = Resources.Load<TextAsset>(ResourceLandLayout);
+            ResourceLandExpedition layout = null;
+            try { if (data != null) layout = new ResourceLandExpedition(data.bytes); }
+            // The layout refuses foreign or damaged bytes with InvalidDataException, which is not an IOException.
+            // Without it the coroutine would end here and leave _resourceBusy set, freezing the village.
+            catch (Exception e) when (e is InvalidDataException || e is IOException || e is ArgumentException)
+            { Debug.LogError("Ressourcenland input rejected: " + e.Message); }
+            if (layout == null)
+            {
+                FailResourceLand("Der Weg ins Ressourcenland ist derzeit gesperrt.");
+                yield break;
+            }
+
+            _resourceDepartureScene = SceneManager.GetActiveScene();
+            _resourceDepartureRotation = _hero.rotation;
+            _resourceScene = default;
+            SceneManager.sceneLoaded += CaptureResourceLandScene;
+            AsyncOperation load = null;
+            try
+            {
+                load = SceneManager.LoadSceneAsync(SceneUtility.GetBuildIndexByScenePath(ResourceLandScenePath), LoadSceneMode.Additive);
+            }
+            finally
+            {
+                if (load == null) SceneManager.sceneLoaded -= CaptureResourceLandScene;
+            }
+            if (load == null)
+            {
+                FailResourceLand("Das Ressourcenland konnte nicht geladen werden.");
+                yield break;
+            }
+            // The outgoing village is parked. Keep drawing its loading message without rendering
+            // the settlement behind it while the additive scene streams.
+            Camera camera = _camera;
+            int departureMask = camera.cullingMask;
+            CameraClearFlags departureClear = camera.clearFlags;
+            Color departureBackground = camera.backgroundColor;
+            bool showHud = _hudCanvas != null && _hudCanvas.enabled;
+            bool departureFog = RenderSettings.fog;
+            var post = camera.GetComponent<UniversalAdditionalCameraData>();
+            bool departurePost = post != null && post.renderPostProcessing;
+            try
+            {
+                camera.cullingMask = 0;
+                camera.clearFlags = CameraClearFlags.SolidColor;
+                camera.backgroundColor = new Color(.075f, .086f, .079f);
+                if (showHud) _hudCanvas.enabled = false;
+                RenderSettings.fog = false;
+                if (departurePost) post.renderPostProcessing = false;
+                yield return load;
+            }
+            finally
+            {
+                if (camera != null)
+                {
+                    camera.cullingMask = departureMask;
+                    camera.clearFlags = departureClear;
+                    camera.backgroundColor = departureBackground;
+                }
+                if (_resourceDepartureScene.IsValid() && SceneManager.GetActiveScene() == _resourceDepartureScene)
+                    RenderSettings.fog = departureFog;
+                if (departurePost && post != null) post.renderPostProcessing = true;
+                if (showHud && _hudCanvas != null) _hudCanvas.enabled = true;
+            }
+            if (!_resourceScene.IsValid() || !_resourceScene.isLoaded)
+            {
+                SceneManager.sceneLoaded -= CaptureResourceLandScene;
+                FailResourceLand("Das Ressourcenland konnte nicht geladen werden.");
+                yield break;
+            }
+            ClearMansionBindings();
+            var importedRoots = _resourceScene.GetRootGameObjects();
+            foreach (var root in importedRoots)
+            {
+                if (root.name == "Bauwerke")
+                {
+                    var entrance = root.transform.Find("HauntedMansion_Seitenpfad/Mansion_Eingang");
+                    if (entrance != null && entrance.GetComponent<MeshRenderer>() != null) _mansionEntrance = entrance;
+                    _mansionLanternkeeper = root.transform.Find("HauntedMansion_Seitenpfad/Mansion_Laternenmeister");
+                    _mansionTraveler = root.transform.Find("HauntedMansion_Seitenpfad/Mansion_Reisender");
+                    _mansionBowl = root.transform.Find("HauntedMansion_Seitenpfad/Mansion_Holzschale");
+                    if (_mansionBowl != null) _mansionBowl.gameObject.SetActive(!_game.Progression.MansionBowlTaken);
+                    _mansionGuestBook = root.transform.Find(
+                        "HauntedMansion_Seitenpfad/Mansion_WestbibliothekLesezimmer/Mansion_Leseplatz/Offenes_Buch");
+                    _mansionCandle = root.transform.Find("HauntedMansion_Seitenpfad/Mansion_LoreKerze");
+                    if (_mansionCandle != null)
+                        _mansionCandle.gameObject.SetActive(_game.Progression.MansionCandlePlaced);
+                    var mansion = root.transform.Find("HauntedMansion_Seitenpfad");
+                    if (mansion != null) _mansionBoards = Array.FindAll(mansion.GetComponentsInChildren<BoxCollider>(true),
+                        box => box.name.StartsWith("SM_Wood_Internal_Floor", StringComparison.Ordinal));
+                }
+                // The Wildwood shares the world's moon: its authored daylight key stays off.
+                foreach (var light in root.GetComponentsInChildren<Light>(true))
+                    if (light.type == LightType.Directional) light.enabled = false;
+                foreach (var previewCamera in root.GetComponentsInChildren<Camera>(true)) previewCamera.enabled = false;
+                foreach (var listener in root.GetComponentsInChildren<AudioListener>(true)) listener.enabled = false;
+                root.transform.position += ResourceLandOffset;
+            }
+            if ((_game.Progression.ResourceLandRoute?.InMansion == true && _mansionEntrance == null) ||
+                !layout.TryBind(_game))
+            {
+                yield return SceneManager.UnloadSceneAsync(_resourceScene);
+                FailResourceLand("Der gespeicherte Weg passt nicht zum Wildwood-Eingang.");
+                yield break;
+            }
+            RegisterResourceExterior(importedRoots);
+            // The boards were moved with their roots by the offset above; raycasts must see the new poses.
+            if (_mansionBoards.Length > 0) Physics.SyncTransforms();
+            float gateX = _game.PlayerXmm * .001f, gateZ = _game.PlayerZmm * .001f;
+            _resourceDeparturePosition = new Vector3(gateX, 1.05f + GroundHeight(gateX, gateZ) + WalkSurfaceHeight(gateX, gateZ), gateZ);
+            SceneManager.SetActiveScene(_resourceScene);
+            // Ambient, fog and the moon key come from the world sky (Dauernacht), not from a fixed day look.
+            if (_sun != null) _resourceSunWasEnabled = _sun.enabled;
+            if (_hudCanvas != null) { _resourceHudWasEnabled = _hudCanvas.enabled; _hudCanvas.enabled = false; }
+            _resourceFarPlane = _camera.farClipPlane;
+            _camera.farClipPlane = 760f;
+            _pendingSkills.Clear();
+            _pendingPickup = false;
+            _pendingDodge = _pendingFlask = _pendingHeal = false;
+            ReleasePresentationTouches();
+            _resourceTouch.Reset();
+            _resourceAccumulator = 0f;
+            _resourceLand = layout;
+            CreateWildwoodViews();
+            _resourcePreviousXmm = layout.Xmm; _resourcePreviousZmm = layout.Zmm; _resourcePreviousYmm = layout.Ymm;
+            if (!resuming) SaveCharacter();
+            ShowResourceLandHero();
+            _hero.rotation = Quaternion.Euler(0, 90, 0);
+            if (_cameraRig != null) { _cameraRig.SetOccluders(null); _cameraRig.SnapToTarget(); }
+            RefreshWorldSky();
+            _resourceBusy = false;
+        }
+
+        private void ShowResourceLandHero()
+        {
+            // Between two ticks the hero glides from where he stood to where he stands, as in the village.
+            InterpolateWildwood();
+            float alpha = Mathf.Clamp01(_resourceAccumulator / TickSeconds);
+            _hero.position = ResourceLandOffset + new Vector3(
+                Mathf.Lerp(_resourcePreviousXmm, _resourceLand.Xmm, alpha) * .001f,
+                1.05f + Mathf.Lerp(_resourcePreviousYmm, _resourceLand.Ymm, alpha) * .001f,
+                Mathf.Lerp(_resourcePreviousZmm, _resourceLand.Zmm, alpha) * .001f);
+            if (_resourceLand.InMansion)
+            {
+                Vector3 position = _hero.position;
+                position.y = 1.05f + VisibleMansionFloor(position.x, position.z, position.y - 1.05f);
+                _hero.position = position;
+            }
+        }
+
+        private float VisibleMansionFloor(float x, float z, float terrain)
+        {
+            if (_resourceLand == null || !_resourceLand.InMansion) return terrain;
+            float top = float.NegativeInfinity;
+            foreach (var board in _mansionBoards)
+            {
+                if (board == null || !board.enabled || !board.gameObject.activeInHierarchy) continue;
+                Bounds box = board.bounds;
+                if (x < box.min.x || x > box.max.x || z < box.min.z || z > box.max.z) continue;
+                var ray = new Ray(new Vector3(x, box.max.y + .2f, z), Vector3.down);
+                if (board.Raycast(ray, out RaycastHit hit, box.size.y + .4f)) top = Mathf.Max(top, hit.point.y);
+            }
+            return float.IsNegativeInfinity(top) ? terrain : top;
+        }
+
+        private void ClearMansionBindings()
+        {
+            _mansionEntrance = null;
+            _mansionCandle = _mansionLanternkeeper = null;
+            _mansionTraveler = _mansionBowl = _mansionGuestBook = null;
+            _mansionCandleRequested = _mansionTravelerRequested = _mansionGuestBookRequested = false;
+            _mansionBoards = Array.Empty<BoxCollider>();
+        }
+
+        private IEnumerator ReturnFromResourceLand()
+        {
+            if (!_resourceDepartureScene.IsValid() || !_resourceDepartureScene.isLoaded ||
+                !_resourceLand.AtReturn || !SceneManager.SetActiveScene(_resourceDepartureScene))
+            { _resourceBusy = false; yield break; }
+            AsyncOperation unload = SceneManager.UnloadSceneAsync(_resourceScene);
+            if (unload != null) yield return unload;
+            if (_resourceScene.isLoaded || !_resourceLand.TryReturn())
+            {
+                if (_resourceScene.isLoaded) SceneManager.SetActiveScene(_resourceScene);
+                FailResourceLand("Der Dorfweg konnte nicht bestätigt werden.");
+                yield break;
+            }
+            SaveCharacter();
+            ReleaseWildwoodViews();
+            _resourceLand = null;
+            _resourceExteriorRenderers.Clear();
+            _resourceExteriorTerrains.Clear();
+            ClearMansionBindings();
+            _resourceTouch.Reset();
+            _hero.SetPositionAndRotation(_resourceDeparturePosition, _resourceDepartureRotation);
+            _camera.farClipPlane = _resourceFarPlane;
+            if (_sun != null) _sun.enabled = _resourceSunWasEnabled;
+            if (_hudCanvas != null) _hudCanvas.enabled = _resourceHudWasEnabled;
+            _accumulator = 0f;
+            _regionFade = 1f;
+            _message = "Zurück in Aschengrenze.";
+            if (_cameraRig != null) { RefreshCameraOccluders(); _cameraRig.SnapToTarget(); }
+            RefreshWorldSky();
+            _resourceBusy = false;
+        }
+
+        private static Rect MansionTalkRect(ArenaHudLayout layout)
+        {
+            var action = layout.ContextActionRect;
+            return new Rect(action.x, action.y - 68f, action.width, 62f);
+        }
+
+        private bool DrawResourceLandHud(ArenaHudLayout layout)
+        {
+            if (_resourceBusy)
+            {
+                var notice = new Rect((layout.Width - 340f) * .5f, (layout.Height - 54f) * .5f, 340f, 54f);
+                GUI.Box(notice, _resourceLand == null ? "Der Weg nach Wildwood öffnet sich …" : "Rückkehr nach Aschengrenze …");
+                return true;
+            }
+            if (_resourceLand != null)
+            {
+                DrawWildwoodCombat(layout);
+                // Under the roof a straight-line bearing would point through walls; the way out leads back through the vestibule.
+                string approach = ResourceBearing(ResourceLandExpedition.MansionApproachXmm, ResourceLandExpedition.MansionApproachZmm);
+                string status = !_resourceLand.InMansion
+                    ? "Ressourcenland · Wildwood\nHerrenhaus " + approach + "\nDorfweg " + ResourceBearing(_resourceLand.ReturnXmm, _resourceLand.ReturnZmm)
+                    : _resourceLand.UnderMansionRoof ? "Herrenhaus · Halle\nAusgang durch die Vorhalle" : "Herrenhaus · Vorplatz\nAusgang " + approach;
+                GUI.Box(layout.StatusPanelRect, status);
+                if (Application.isMobilePlatform) GUI.Box(layout.MoveRect, "Bewegen");
+                if (CanTalkToMansionLanternkeeper &&
+                    GUI.Button(MansionTalkRect(layout), "Mit dem Laternenmeister sprechen"))
+                    QueueMansionCandle();
+                if (ShowMansionHandover)
+                    GUI.Box(MansionTalkRect(layout), "Laternenmeister\nNimm diese Kerze. Bring meiner\nSchwester Licht in die Vorhalle.");
+                if (ShowMansionTraveler)
+                    GUI.Box(MansionTalkRect(layout), _game.Progression.MansionBowlTaken
+                        ? "Hinweis gefunden\nHolzschale · eingeritzt: Elin"
+                        : "Reisender\nAuf der Schale steht Elin.\nSo heiße ich wohl.");
+                if (ShowMansionGuestBookClue)
+                    GUI.Box(MansionTalkRect(layout), "Gästebuch\nUnter dem Strich steht Elin.\nDerselbe Name wie auf der Schale.");
+                if (CanTalkToMansionTraveler || CanPickUpMansionBowl)
+                {
+                    if (GUI.Button(layout.ContextActionRect, CanTalkToMansionTraveler
+                        ? "Mit dem Reisenden sprechen" : "Holzschale mitnehmen"))
+                        QueueMansionTraveler();
+                }
+                else if (CanInspectMansionGuestBook)
+                {
+                    if (GUI.Button(layout.ContextActionRect, "Schale mit Gästebuch vergleichen"))
+                        QueueMansionGuestBook();
+                }
+                else if (CanSetMansionCandle)
+                {
+                    if (GUI.Button(layout.ContextActionRect, "Kerze absetzen")) QueueMansionCandle();
+                }
+                else if (_mansionEntrance != null && _resourceLand.AtMansionApproach &&
+                    GUI.Button(layout.ContextActionRect, _resourceLand.InMansion ? "Zurück nach Wildwood" : "Mansion-Vorplatz betreten"))
+                    QueueResourceLand();
+                else if (_resourceLand.AtReturn && GUI.Button(layout.ContextActionRect, "Zurück nach Aschengrenze"))
+                    QueueResourceLand();
+                return true;
+            }
+            if (ResourceLandAvailable && ResourceLandExpedition.CanDepart(_game) &&
+                GUI.Button(layout.ContextActionRect, "Ressourcenland betreten"))
+                QueueResourceLand();
+            return false;
+        }
+
+        private string ResourceBearing(long x, long z)
+        {
+            long dx = x - _resourceLand.Xmm, dz = z - _resourceLand.Zmm;
+            long metres = FixedMath.IntegerSqrt(dx * dx + dz * dz) / 1000;
+            string north = Math.Abs(dz) < 2600 ? "" : dz > 0 ? "N" : "S";
+            string east = Math.Abs(dx) < 2600 ? "" : dx > 0 ? "O" : "W";
+            return metres + " m " + north + east;
+        }
+
+        private void CaptureResourceLandScene(Scene scene, LoadSceneMode mode)
+        {
+            if (mode != LoadSceneMode.Additive || scene.path != ResourceLandScenePath) return;
+            SceneManager.sceneLoaded -= CaptureResourceLandScene;
+            _resourceScene = scene;
+            // Unity can finish the additive load after the coroutine's owner is gone.
+            if (_resourceOwnerDestroyed) DisposeResourceLand();
+        }
+
+        private void DisposeResourceLand()
+        {
+            _resourceOwnerDestroyed = true;
+            ReleaseWildwoodViews();
+            ClearMansionBindings();
+            _resourceExteriorRenderers.Clear();
+            _resourceExteriorTerrains.Clear();
+            if (!_resourceScene.IsValid() || !_resourceScene.isLoaded || SceneManager.sceneCount <= 1) return;
+            if (SceneManager.GetActiveScene() == _resourceScene &&
+                _resourceDepartureScene.IsValid() && _resourceDepartureScene.isLoaded)
+                SceneManager.SetActiveScene(_resourceDepartureScene);
+            foreach (GameObject root in _resourceScene.GetRootGameObjects()) root.SetActive(false);
+            SceneManager.UnloadSceneAsync(_resourceScene);
+        }
+    }
+}

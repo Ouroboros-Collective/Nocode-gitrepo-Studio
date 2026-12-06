@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "area": "krypta",
+  "revision": 2,
+  "pieces": [
+    {
+      "id": "b0001",
+      "key": "RibPillar",
+      "x": -8.4,
+      "z": 10,
+      "rot": 83,
+      "scale": 0.92
+    },
+    {
+      "id": "b0002",
+      "key": "RibPillar",
+      "x": 8.4,
+      "z": 10,
+      "rot": 39,
+      "scale": 0.92
+    },
+    {
+      "id": "b0003",
+      "key": "Brazier",
+      "x": -3.5,
+      "z": 20.8,
+      "rot": 0,
+      "scale": 0.85
+    },
+    {
+      "id": "b0004",
+      "key": "BloodcapBank",
+      "x": 6,
+      "z": 18,
+      "rot": 76,
+      "scale": 1.25
+    },
+    {
+      "id": "b0201",
+      "key": "RibPillar",
+      "x": -4.6,
+      "z": -11.8,
+      "rot": 33,
+      "scale": 0.82
+    },
+    {
+      "id": "b0202",
+      "key": "Brazier",
+      "x": 4.3,
+      "z": -12.4,
+      "rot": 17,
+      "scale": 0.76
+    }
+  ]
+}

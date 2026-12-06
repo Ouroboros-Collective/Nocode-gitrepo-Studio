@@ -1,0 +1,383 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a90b707bae770e36f411b064a3a3cb0, type: 3}
+  m_Name: AshenCryptDatabase
+  m_EditorClassIdentifier: Fadenwerk.Runtime::Fadenwerk.FadenwerkDatabase
+  worldSeed: ashen-authoring-v1
+  quests:
+  - id: ashen.hunger
+    title: HUNGER HINTER DEN MAUERN
+    description: "Ilyans geheime Versorgung, die alte M\xFChle und die verschwundenen Verletzten. Die bestehenden Spielregeln bleiben verbindlich."
+    giverNpcId: ilyan
+    turnInNpcId: 
+    requiredLevel: 1
+    repeatable: 0
+    prerequisiteQuestIds: []
+    objectives:
+    - type: custom
+      targetId: ashen.hunger.stage.0
+      count: 1
+      text: Ilyan verbirgt etwas. Sprich mit ihm in der Aschengrenze.
+    - type: custom
+      targetId: ashen.hunger.stage.1
+      count: 1
+      text: Folge dem Nordweg. Untersuche das Wegzeichen auf der Aschestrasse.
+    - type: custom
+      targetId: ashen.hunger.stage.2
+      count: 1
+      text: Die Spur fuehrt zur alten Muehle. Untersuche das Verbandszeug westlich des Weges.
+    - type: custom
+      targetId: ashen.hunger.stage.3
+      count: 1
+      text: 'Kehre ins Dorf zurueck: Mara informieren, Ilyan schuetzen oder Maras Fehlbestand aus eigenem Proviant ersetzen.'
+    - type: custom
+      targetId: ashen.hunger.stage.4
+      count: 1
+      text: Kehre zur Muehle zurueck. Untersuche die verlassenen Lagerstaetten nordwestlich des Weges.
+    rewardKitId: 
+    offerText: 
+    progressText: 
+    completeText: 
+  - id: ashen.nordwechsel
+    title: Der Nordwechsel
+    description: Ilyans Frachtspur führt vom westlichen Nordbogen in die Glutklamm.
+    giverNpcId: ilyan
+    turnInNpcId:
+    requiredLevel: 1
+    repeatable: 0
+    prerequisiteQuestIds: []
+    objectives:
+    - type: custom
+      targetId: ashen.nordwechsel.warden
+      count: 1
+      text: "Glutklamm: Besiege den Ember Warden und seine Wächter."
+    - type: custom
+      targetId: ashen.nordwechsel.loot
+      count: 1
+      text: "Sichere die zurückgelassene Beute in der Glutklamm."
+    - type: custom
+      targetId: ashen.nordwechsel.descent
+      count: 1
+      text: "Folge dem nördlichen Ausgang in die nächste Tiefe."
+    rewardKitId:
+    offerText:
+    progressText:
+    completeText:
+  dialogues:
+  - id: ashen.hunger.actions
+    title: "Ilyan / M\xFChle \u2013 gebundene Handlungen"
+    startNodeId: hear_ilyan
+    nodes:
+    - id: hear_ilyan
+      speaker: 
+      text: 'Ilyan: Ich bringe Verwundeten heimlich Essen. Folge der Aschestrasse zur alten Muehle.'
+      choices:
+      - text: 'BEI ILYAN: Nach seinem Geheimnis fragen'
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+    - id: inspect_trail
+      speaker: 
+      text: Ein Verband haengt am Wegzeichen. Fussspuren fuehren nach Norden zur Muehle.
+      choices:
+      - text: 'AM WEGZEICHEN: Verband und Spuren untersuchen'
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+    - id: inspect_shelter
+      speaker: 
+      text: 'Verbandszeug und Essensreste belegen Ilyans Hilfe. Kehre zurueck: offenlegen, schuetzen oder Vorrat ersetzen.'
+      choices:
+      - text: 'IM LAGER: Verbandszeug und Essensreste untersuchen'
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+    - id: reveal
+      speaker: 
+      text: "Mara erf\xE4hrt von Ilyans Versorgung."
+      choices:
+      - text: "BEI MARA: Hilfe offenlegen \u2013 Mara erf\xE4hrt das Geheimnis"
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+    - id: protect
+      speaker: 
+      text: Ilyans Geheimnis bleibt bewahrt.
+      choices:
+      - text: "BEI ILYAN: Schweigen zusagen \u2013 Fehlbestand bleibt"
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+    - id: replace
+      speaker: 
+      text: "Der Core pr\xFCft und verbraucht die tats\xE4chlich fehlenden Rationen."
+      choices:
+      - text: "BEI MARA: Geheimnis bewahren, Lager auff\xFCllen"
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+    - id: inspect_beds
+      speaker: 
+      text: Im Verletztenlager fehlt ein Patient.
+      choices:
+      - text: 'AN DEN BETTEN: Das Verschwinden untersuchen'
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+  - id: ashen.chronicle.camp.theft
+    title: "Aschenchronik - chronicle.camp.theft"
+    startNodeId: line
+    nodes:
+    - id: line
+      speaker: 
+      text: "Du hast eine Ration aus Maras Lager genommen."
+      choices:
+      - text: Weiter
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+  - id: ashen.chronicle.camp.donation
+    title: "Aschenchronik - chronicle.camp.donation"
+    startNodeId: line
+    nodes:
+    - id: line
+      speaker: 
+      text: "Du hast Mara eine echte Ration gebracht."
+      choices:
+      - text: Weiter
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+  - id: ashen.chronicle.camp.decision.stolen
+    title: "Aschenchronik - chronicle.camp.decision.stolen"
+    startNodeId: line
+    nodes:
+    - id: line
+      speaker: 
+      text: "Die Wahl ist gefallen: Der Vorrat wurde gestohlen."
+      choices:
+      - text: Weiter
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+  - id: ashen.chronicle.camp.decision.replaced
+    title: "Aschenchronik - chronicle.camp.decision.replaced"
+    startNodeId: line
+    nodes:
+    - id: line
+      speaker: 
+      text: "Das Lager wurde nach der letzten Spende vollstaendig aufgefuellt."
+      choices:
+      - text: Weiter
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+  - id: ashen.chronicle.story.hearilyan
+    title: "Aschenchronik - chronicle.story.hearilyan"
+    startNodeId: line
+    nodes:
+    - id: line
+      speaker: 
+      text: "Du hast Ilyans vertrauliche Geschichte gehoert."
+      choices:
+      - text: Weiter
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+  - id: ashen.chronicle.story.inspecttrail
+    title: "Aschenchronik - chronicle.story.inspecttrail"
+    startNodeId: line
+    nodes:
+    - id: line
+      speaker: 
+      text: "Du hast den Verband und die Spur am Wegzeichen untersucht."
+      choices:
+      - text: Weiter
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+  - id: ashen.chronicle.story.inspectshelter
+    title: "Aschenchronik - chronicle.story.inspectshelter"
+    startNodeId: line
+    nodes:
+    - id: line
+      speaker: 
+      text: "Du hast Verbandszeug und Essensreste im Lager untersucht."
+      choices:
+      - text: Weiter
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+  - id: ashen.chronicle.story.reveal
+    title: "Aschenchronik - chronicle.story.reveal"
+    startNodeId: line
+    nodes:
+    - id: line
+      speaker: 
+      text: "Du hast Mara von Ilyans Versorgung erzaehlt."
+      choices:
+      - text: Weiter
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+  - id: ashen.chronicle.story.protect
+    title: "Aschenchronik - chronicle.story.protect"
+    startNodeId: line
+    nodes:
+    - id: line
+      speaker: 
+      text: "Du hast Ilyan dein Schweigen zugesagt."
+      choices:
+      - text: Weiter
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+  - id: ashen.chronicle.story.replace
+    title: "Aschenchronik - chronicle.story.replace"
+    startNodeId: line
+    nodes:
+    - id: line
+      speaker: 
+      text: "Du hast die Ersatzversorgung beschlossen."
+      choices:
+      - text: Weiter
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+  - id: ashen.chronicle.story.inspectbeds
+    title: "Aschenchronik - chronicle.story.inspectbeds"
+    startNodeId: line
+    nodes:
+    - id: line
+      speaker: 
+      text: "Du hast die Verletztenbetten untersucht."
+      choices:
+      - text: Weiter
+        nextNodeId: 
+        action: end
+        actionParam: 
+        requiresFlag: 
+        conditionQuestId: 
+        conditionState: 
+  - id: ashen.chronicle.road.rescue
+    title: "Aschenchronik - chronicle.road.rescue"
+    startNodeId: line
+    nodes:
+    - id: line
+      speaker:
+      text: "Der Reisende erzaehlt, du haettest den Jaeger vor dem Baeren gerettet."
+      choices:
+      - text: Weiter
+        nextNodeId:
+        action: end
+        actionParam:
+        requiresFlag:
+        conditionQuestId:
+        conditionState:
+  - id: ashen.chronicle.road.death
+    title: "Aschenchronik - chronicle.road.death"
+    startNodeId: line
+    nodes:
+    - id: line
+      speaker:
+      text: "Ein Jaeger wurde auf der Aschestrasse von einem Baeren getoetet."
+      choices:
+      - text: Weiter
+        nextNodeId:
+        action: end
+        actionParam:
+        requiresFlag:
+        conditionQuestId:
+        conditionState:
+  - id: ashen.chronicle.road.refused
+    title: "Aschenchronik - chronicle.road.refused"
+    startNodeId: line
+    nodes:
+    - id: line
+      speaker:
+      text: "Der Reisende sagt, du sahst den Angriff und hast nicht geholfen."
+      choices:
+      - text: Weiter
+        nextNodeId:
+        action: end
+        actionParam:
+        requiresFlag:
+        conditionQuestId:
+        conditionState:
+  - id: ashen.chronicle.road.theft
+    title: "Aschenchronik - chronicle.road.theft"
+    startNodeId: line
+    nodes:
+    - id: line
+      speaker:
+      text: "Der Reisende sah, wie du den toten Jaeger beraubt hast."
+      choices:
+      - text: Weiter
+        nextNodeId:
+        action: end
+        actionParam:
+        requiresFlag:
+        conditionQuestId:
+        conditionState:
+  kits: []
+  items: []
